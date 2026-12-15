@@ -10,13 +10,13 @@ import {
 } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
-
-setWorkerUrl(maplibreWorkerUrl);
 import { ArrowUpRight, KeyRound, MapPin } from 'lucide-react';
 import OpenStatus from './OpenStatus';
 import useMapTilerKey from '../hooks/useMapTilerKey';
 import { hasCoordinates } from '../utils/discovery';
 import { mapTilerStyleUrl } from '../utils/maptiler';
+
+setWorkerUrl(maplibreWorkerUrl);
 
 export default function MapView({
   cafes,
@@ -31,6 +31,7 @@ export default function MapView({
 
   const [keyInput, setKeyInput] = useState('');
   const [selected, setSelected] = useState(null);
+  const [hovered, setHovered] = useState(null);
   const [mapError, setMapError] = useState('');
   const [mapLoaded, setMapLoaded] = useState(false);
 
@@ -41,6 +42,10 @@ export default function MapView({
   const userMarkerRef = useRef(null);
 
   const mapped = useMemo(() => cafes.filter(hasCoordinates), [cafes]);
+  const numberById = useMemo(
+    () => Object.fromEntries(mapped.map((c, index) => [c.id, index + 1])),
+    [mapped],
+  );
   const mappedKey = mapped.map((c) => c.id).join(',');
   const active = mapped.some((c) => c.id === selected) ? selected : null;
   const fromPath = location.pathname === '/' ? location.pathname + location.search : '/';
@@ -80,12 +85,19 @@ export default function MapView({
     const bounds = new LngLatBounds();
     const newMarkers = {};
 
-    for (const cafe of mapped) {
+    mapped.forEach((cafe, index) => {
+      const num = index + 1;
       const el = document.createElement('button');
       el.type = 'button';
-      el.className = 'maplibre-marker';
-      el.textContent = cafe.priceRange || '☕';
-      el.setAttribute('aria-label', cafe.name);
+      el.className = compact ? 'maplibre-marker single-pin' : 'maplibre-marker';
+      el.textContent = compact ? '' : String(num);
+      el.title = cafe.name;
+      el.setAttribute('aria-label', compact ? cafe.name : `${num}. ${cafe.name}`);
+
+      el.addEventListener('mouseenter', () => setHovered(cafe.id));
+      el.addEventListener('mouseleave', () =>
+        setHovered((prev) => (prev === cafe.id ? null : prev)),
+      );
 
       el.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -94,6 +106,9 @@ export default function MapView({
         content.className = 'maplibre-popup-body';
         const title = document.createElement('strong');
         title.textContent = cafe.name;
+        const meta = document.createElement('div');
+        meta.className = 'maplibre-popup-meta';
+        meta.textContent = [cafe.area, cafe.priceRange].filter(Boolean).join(' · ');
         const addr = document.createElement('p');
         addr.textContent = cafe.address;
         const link = document.createElement('a');
@@ -103,14 +118,14 @@ export default function MapView({
           evt.preventDefault();
           navigate(`/cafe/${cafe.slug}`, { state: { from: fromPath } });
         };
-        content.append(title, addr, link);
+        content.append(title, meta, addr, link);
         popup.setLngLat([cafe.lng, cafe.lat]).setDOMContent(content).addTo(map);
       });
 
       const marker = new Marker({ element: el }).setLngLat([cafe.lng, cafe.lat]).addTo(map);
       newMarkers[cafe.id] = marker;
       bounds.extend([cafe.lng, cafe.lat]);
-    }
+    });
     markersRef.current = newMarkers;
 
     if (mapped.length === 1) {
@@ -136,6 +151,15 @@ export default function MapView({
     // Re-create map cleanly when API key, theme, compact, or mapped cafe IDs change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [apiKey, mappedKey, theme, compact]);
+
+  useEffect(() => {
+    for (const [id, marker] of Object.entries(markersRef.current)) {
+      const el = marker.getElement();
+      const isHighlighted = id === active || id === hovered;
+      el.classList.toggle('active', isHighlighted);
+      el.style.zIndex = isHighlighted ? '10' : '';
+    }
+  }, [active, hovered]);
 
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -254,25 +278,38 @@ export default function MapView({
             {mapped.length} places in Cebu
             <span>Select a cafe to locate or view details</span>
           </div>
-          {cafes.map((c) => (
-            <div className={`map-result ${active === c.id ? 'active' : ''}`} key={c.id}>
-              <button
-                type="button"
-                onClick={() => selectCafe(c)}
-                disabled={!hasCoordinates(c) || !apiKey}
-                aria-pressed={active === c.id}
+          {cafes.map((c) => {
+            const num = numberById[c.id];
+            return (
+              <div
+                className={`map-result ${active === c.id ? 'active' : ''}`}
+                key={c.id}
+                onMouseEnter={() => setHovered(c.id)}
+                onMouseLeave={() => setHovered((prev) => (prev === c.id ? null : prev))}
               >
-                <span>
-                  <MapPin size={13} /> {c.area} {c.priceRange ? `· ${c.priceRange}` : ''}
-                </span>
-                <strong>{c.name}</strong>
-                <OpenStatus cafe={c} now={now} />
-              </button>
-              <Link aria-label={`View ${c.name}`} to={`/cafe/${c.slug}`} state={{ from: fromPath }}>
-                <ArrowUpRight size={18} />
-              </Link>
-            </div>
-          ))}
+                <button
+                  type="button"
+                  onClick={() => selectCafe(c)}
+                  disabled={!hasCoordinates(c) || !apiKey}
+                  aria-pressed={active === c.id}
+                >
+                  <span className="map-result-top">
+                    {num && <span className="map-result-num">{num}</span>}
+                    <MapPin size={13} /> {c.area} {c.priceRange ? `· ${c.priceRange}` : ''}
+                  </span>
+                  <strong>{c.name}</strong>
+                  <OpenStatus cafe={c} now={now} />
+                </button>
+                <Link
+                  aria-label={`View ${c.name}`}
+                  to={`/cafe/${c.slug}`}
+                  state={{ from: fromPath }}
+                >
+                  <ArrowUpRight size={18} />
+                </Link>
+              </div>
+            );
+          })}
         </div>
       )}
     </div>
