@@ -1,0 +1,602 @@
+[
+  {
+    "id": "cafe-001",
+    "name": "Tom N Toms Coffee",
+    "slug": "tom-n-toms-coffee",
+    "area": "Mabolo",
+    "address": "The Greenery, Pope John Paul II Ave, Kasambagan, Cebu City",
+    "lat": 10.323,
+    "lng": 123.914,
+    "priceRange": "₱₱",
+    "vibe": "Late-night haven",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "Open 24 hours",
+      "tue": "Open 24 hours",
+      "wed": "Open 24 hours",
+      "thu": "Open 24 hours",
+      "fri": "Open 24 hours",
+      "sat": "Open 24 hours",
+      "sun": "Open 24 hours"
+    },
+    "tags": [
+      "open-24/7",
+      "study-friendly",
+      "fast-wifi",
+      "outlets"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "If you've ever pulled an all-nighter cramming for finals, you've probably ended up here. Tom N Toms is practically a second library for Cebu students — open 24/7 with decent wifi and a corner booth that's basically claimed territory after midnight. Just get there before the after-4 PM rush or you'll be studying on the floor.",
+    "goodFor": [
+      "Thesis writing",
+      "All-night studying",
+      "Group projects",
+      "Solo work"
+    ]
+  },
+  {
+    "id": "cafe-002",
+    "name": "Workplace Cafe — IT Park",
+    "slug": "workplace-cafe-it-park",
+    "area": "IT Park",
+    "address": "Ayala Malls Central Bloc, Apas, Cebu City",
+    "lat": 10.3297,
+    "lng": 123.9055,
+    "priceRange": "₱₱",
+    "vibe": "Industrial chic",
+    "studentDiscount": true,
+    "discountNote": "Student day pass ₱99 on weekdays",
+    "hours": {
+      "mon": "8:00 AM – 11:00 PM",
+      "tue": "8:00 AM – 11:00 PM",
+      "wed": "8:00 AM – 11:00 PM",
+      "thu": "8:00 AM – 11:00 PM",
+      "fri": "8:00 AM – 12:00 MN",
+      "sat": "8:00 AM – 12:00 MN",
+      "sun": "8:00 AM – 10:00 PM"
+    },
+    "tags": [
+      "coworking",
+      "fast-wifi",
+      "outlets",
+      "study-friendly"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "This is the spot when you mean serious business. Workplace feels less like a cafe and more like an actual office you can rent by the hour — fiber internet, ergonomic chairs, printing services, the works. The IT Park branch has the most space so you won't feel cramped during peak hours. Worth it for online exams and thesis defense prep.",
+    "goodFor": [
+      "Online classes",
+      "Deep focus work",
+      "Group reviews",
+      "Remote work"
+    ]
+  },
+  {
+    "id": "cafe-003",
+    "name": "Workplace Cafe — Ramos",
+    "slug": "workplace-cafe-ramos",
+    "area": "Capitol",
+    "address": "#4 Yap Building, F. Ramos St., Cebu City",
+    "lat": 10.3105,
+    "lng": 123.8915,
+    "priceRange": "₱₱",
+    "vibe": "Industrial chic",
+    "studentDiscount": true,
+    "discountNote": "Free drink with day pass",
+    "hours": {
+      "mon": "8:00 AM – 10:00 PM",
+      "tue": "8:00 AM – 10:00 PM",
+      "wed": "8:00 AM – 10:00 PM",
+      "thu": "8:00 AM – 10:00 PM",
+      "fri": "8:00 AM – 11:00 PM",
+      "sat": "8:00 AM – 11:00 PM",
+      "sun": "9:00 AM – 9:00 PM"
+    },
+    "tags": [
+      "coworking",
+      "fast-wifi",
+      "budget-friendly",
+      "outlets"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "The downtown Workplace branch is smaller but honestly just as good for getting work done. It's closer to Capitol so it's super convenient if you're commuting from the south. They throw in a free drink with your day pass which is clutch when you're on a student budget. No one will bother you here.",
+    "goodFor": [
+      "Budget studying",
+      "Solo work",
+      "Quick study sessions",
+      "Thesis writing"
+    ]
+  },
+  {
+    "id": "cafe-004",
+    "name": "Drip & Draft",
+    "slug": "drip-and-draft",
+    "area": "Banilad",
+    "address": "Streetscape Mall, Paseo Saturnino, Maria Luisa Road, Banilad, Cebu City",
+    "lat": 10.3402,
+    "lng": 123.9078,
+    "priceRange": "₱₱",
+    "vibe": "Garden & outdoor",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "10:00 AM – 10:00 PM",
+      "tue": "10:00 AM – 10:00 PM",
+      "wed": "10:00 AM – 10:00 PM",
+      "thu": "10:00 AM – 10:00 PM",
+      "fri": "10:00 AM – 11:00 PM",
+      "sat": "9:00 AM – 11:00 PM",
+      "sun": "9:00 AM – 10:00 PM"
+    },
+    "tags": [
+      "aesthetic",
+      "outdoor-seating",
+      "study-friendly",
+      "craft-beer"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": true,
+    "photos": [],
+    "description": "Half coffee shop, half craft beer bar — the vibe shifts from productive student cafe by day to chill hangout spot by night. The outdoor area is gorgeous for golden hour study sessions. Your IG feed will thank you. Just don't start with the beer if you still have readings to finish.",
+    "goodFor": [
+      "Afternoon study",
+      "Group hangouts",
+      "Date study sessions",
+      "Aesthetic photos"
+    ]
+  },
+  {
+    "id": "cafe-005",
+    "name": "Bo's Coffee — Ayala",
+    "slug": "bos-coffee-ayala",
+    "area": "Lahug",
+    "address": "Ayala Center Cebu, Cardinal Rosales Ave, Cebu Business Park, Cebu City",
+    "lat": 10.3181,
+    "lng": 123.9056,
+    "priceRange": "₱₱",
+    "vibe": "Local gem",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "7:00 AM – 10:00 PM",
+      "tue": "7:00 AM – 10:00 PM",
+      "wed": "7:00 AM – 10:00 PM",
+      "thu": "7:00 AM – 10:00 PM",
+      "fri": "7:00 AM – 11:00 PM",
+      "sat": "7:00 AM – 11:00 PM",
+      "sun": "7:00 AM – 10:00 PM"
+    },
+    "tags": [
+      "local-brand",
+      "fast-wifi",
+      "study-friendly",
+      "accessible"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "You're supporting a legit Cebuano brand AND getting your thesis done — that's the Bo's Coffee experience. The Ayala branch is reliable: solid wifi, comfy seats, and you're inside the mall so food options are endless. Their Cebuano blend hits different when you're powering through reviewer notes at 8 PM.",
+    "goodFor": [
+      "Casual studying",
+      "Coffee tasting",
+      "Quick reviews",
+      "Meet-ups"
+    ]
+  },
+  {
+    "id": "cafe-006",
+    "name": "The Café by Sugbusog",
+    "slug": "the-cafe-by-sugbusog",
+    "area": "IT Park",
+    "address": "W Geonzon St, IT Park, Apas, Cebu City",
+    "lat": 10.3275,
+    "lng": 123.9048,
+    "priceRange": "₱",
+    "vibe": "Buzzy & social",
+    "studentDiscount": true,
+    "discountNote": "10% off with school ID",
+    "hours": {
+      "mon": "7:00 AM – 12:00 MN",
+      "tue": "7:00 AM – 12:00 MN",
+      "wed": "7:00 AM – 12:00 MN",
+      "thu": "7:00 AM – 12:00 MN",
+      "fri": "7:00 AM – 2:00 AM",
+      "sat": "7:00 AM – 2:00 AM",
+      "sun": "7:00 AM – 11:00 PM"
+    },
+    "tags": [
+      "budget-friendly",
+      "open-late",
+      "student-favorite",
+      "meals"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "lively",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "The OG budget spot in IT Park. Full rice meals under ₱150 and coffee that won't destroy your weekly allowance. It gets noisy — this isn't a library — but bring your earbuds and you're golden. Stays open until 2 AM on weekends for those last-minute cramming emergencies. Student ID gets you 10% off!",
+    "goodFor": [
+      "Budget coffee runs",
+      "Late-night studying",
+      "Group meals",
+      "Casual hangouts"
+    ]
+  },
+  {
+    "id": "cafe-007",
+    "name": "Cafe Luke",
+    "slug": "cafe-luke",
+    "area": "Talamban",
+    "address": "Gov. M. Cuenco Ave, Talamban, Cebu City",
+    "lat": 10.3535,
+    "lng": 123.9125,
+    "priceRange": "₱",
+    "vibe": "Cozy & quiet",
+    "studentDiscount": true,
+    "discountNote": "CIT-U students get free upsize",
+    "hours": {
+      "mon": "7:00 AM – 10:00 PM",
+      "tue": "7:00 AM – 10:00 PM",
+      "wed": "7:00 AM – 10:00 PM",
+      "thu": "7:00 AM – 10:00 PM",
+      "fri": "7:00 AM – 11:00 PM",
+      "sat": "7:00 AM – 11:00 PM",
+      "sun": "8:00 AM – 9:00 PM"
+    },
+    "tags": [
+      "near-cit-u",
+      "study-friendly",
+      "fast-wifi",
+      "budget-friendly"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "Ask any CIT-U student and they'll point you here. Cafe Luke is literally walking distance from campus, the wifi is actually fast (not just 'fast'), and a coffee costs less than your jeepney fare. Quiet enough for reviewer sessions, spacious enough for group projects. It's basically an extension of the campus library, but with coffee.",
+    "goodFor": [
+      "CIT-U students",
+      "Reviewer sessions",
+      "Group projects",
+      "Budget studying"
+    ]
+  },
+  {
+    "id": "cafe-008",
+    "name": "Hideout Cafe",
+    "slug": "hideout-cafe",
+    "area": "Talamban",
+    "address": "N. Bacalso Ave Extension, Talamban, Cebu City",
+    "lat": 10.3568,
+    "lng": 123.9088,
+    "priceRange": "₱",
+    "vibe": "Cozy & quiet",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "8:00 AM – 9:00 PM",
+      "tue": "8:00 AM – 9:00 PM",
+      "wed": "8:00 AM – 9:00 PM",
+      "thu": "8:00 AM – 9:00 PM",
+      "fri": "8:00 AM – 10:00 PM",
+      "sat": "8:00 AM – 10:00 PM",
+      "sun": "9:00 AM – 8:00 PM"
+    },
+    "tags": [
+      "quiet",
+      "outlets",
+      "student-favorite",
+      "cozy"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "True to its name, Hideout is where you go when you need to completely disappear into your readings. No blasting music, no noisy groups — just you, your notes, and genuinely decent coffee. They're generous with outlets too, so you won't be fighting over charger spots. A Talamban hidden gem that loyal regulars swear by.",
+    "goodFor": [
+      "Solo studying",
+      "Thesis writing",
+      "Quiet reading",
+      "Focused work"
+    ]
+  },
+  {
+    "id": "cafe-009",
+    "name": "Starbucks Reserve — IT Park",
+    "slug": "starbucks-reserve-it-park",
+    "area": "IT Park",
+    "address": "Central Bloc, Cebu IT Park, Apas, Cebu City",
+    "lat": 10.3303,
+    "lng": 123.9062,
+    "priceRange": "₱₱₱",
+    "vibe": "Industrial chic",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "6:00 AM – 12:00 MN",
+      "tue": "6:00 AM – 12:00 MN",
+      "wed": "6:00 AM – 12:00 MN",
+      "thu": "6:00 AM – 12:00 MN",
+      "fri": "6:00 AM – 1:00 AM",
+      "sat": "6:00 AM – 1:00 AM",
+      "sun": "6:00 AM – 11:00 PM"
+    },
+    "tags": [
+      "premium",
+      "fast-wifi",
+      "open-late",
+      "aesthetic"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "Listen, it's expensive — but sometimes you need that ✨treat yourself✨ energy to power through a 40-page research paper. The Reserve bar serves fancy drinks you can't get at regular Starbucks. The second floor is the move for studying: quieter, more seats, better vibes. Consider it an investment in your GPA.",
+    "goodFor": [
+      "Treat-yourself days",
+      "Late-night studying",
+      "Premium coffee",
+      "Aesthetic work setup"
+    ]
+  },
+  {
+    "id": "cafe-010",
+    "name": "Coffee Prince",
+    "slug": "coffee-prince",
+    "area": "Lahug",
+    "address": "Salinas Drive, Lahug, Cebu City",
+    "lat": 10.3225,
+    "lng": 123.8985,
+    "priceRange": "₱",
+    "vibe": "Local gem",
+    "studentDiscount": true,
+    "discountNote": "₱10 off any drink with school ID",
+    "hours": {
+      "mon": "7:00 AM – 9:00 PM",
+      "tue": "7:00 AM – 9:00 PM",
+      "wed": "7:00 AM – 9:00 PM",
+      "thu": "7:00 AM – 9:00 PM",
+      "fri": "7:00 AM – 10:00 PM",
+      "sat": "7:00 AM – 10:00 PM",
+      "sun": "8:00 AM – 8:00 PM"
+    },
+    "tags": [
+      "budget-friendly",
+      "study-friendly",
+      "quiet",
+      "no-frills"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "No pretentious latte art, no overpriced avocado toast — just honest, affordable coffee and a genuinely quiet space to study. Coffee Prince is the kind of neighborhood cafe Lahug students swear by when they need focus without burning through their baon. Simple menu, zero drama, plenty of space to spread out.",
+    "goodFor": [
+      "Budget studying",
+      "Solo focus time",
+      "Quick coffee runs",
+      "Reviewer sessions"
+    ]
+  },
+  {
+    "id": "cafe-011",
+    "name": "Abaca Baking Company",
+    "slug": "abaca-baking-company",
+    "area": "Mandaue",
+    "address": "A.S. Fortuna St, Mandaue City, Cebu",
+    "lat": 10.334,
+    "lng": 123.932,
+    "priceRange": "₱₱₱",
+    "vibe": "Garden & outdoor",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "7:00 AM – 10:00 PM",
+      "tue": "7:00 AM – 10:00 PM",
+      "wed": "7:00 AM – 10:00 PM",
+      "thu": "7:00 AM – 10:00 PM",
+      "fri": "7:00 AM – 11:00 PM",
+      "sat": "7:00 AM – 11:00 PM",
+      "sun": "7:00 AM – 10:00 PM"
+    },
+    "tags": [
+      "premium",
+      "aesthetic",
+      "meals",
+      "outdoor-seating"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": true,
+    "photos": [],
+    "description": "Okay, Abaca is a splurge — but the garden area is absolutely stunning and their pastries are next-level. This is where you go when you want to feel fancy while studying, or when your parents are visiting and you want to impress them. The wifi is solid and the food is so good you might forget about your deadlines. Pet-friendly too!",
+    "goodFor": [
+      "Celebration study days",
+      "Brunch + study",
+      "Aesthetic photos",
+      "Date study sessions"
+    ]
+  },
+  {
+    "id": "cafe-012",
+    "name": "The Good Cup",
+    "slug": "the-good-cup",
+    "area": "Mandaue",
+    "address": "J Centre Mall, A.S. Fortuna St, Mandaue City, Cebu",
+    "lat": 10.3355,
+    "lng": 123.9285,
+    "priceRange": "₱₱",
+    "vibe": "Cozy & quiet",
+    "studentDiscount": true,
+    "discountNote": "15% off on Tuesdays with school ID",
+    "hours": {
+      "mon": "8:00 AM – 9:00 PM",
+      "tue": "8:00 AM – 9:00 PM",
+      "wed": "8:00 AM – 9:00 PM",
+      "thu": "8:00 AM – 9:00 PM",
+      "fri": "8:00 AM – 10:00 PM",
+      "sat": "8:00 AM – 10:00 PM",
+      "sun": "9:00 AM – 8:00 PM"
+    },
+    "tags": [
+      "study-friendly",
+      "quiet",
+      "fast-wifi",
+      "local-brand"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "A Mandaue hidden gem that doesn't get enough love. The Good Cup is cozy without being cramped, quiet without being dead silent, and their coffee is legitimately good. Tuesday is student day — flash your school ID for 15% off. The regulars here are mostly students and remote workers, so the vibe is always productive.",
+    "goodFor": [
+      "Solo studying",
+      "Remote work",
+      "Quiet reading",
+      "Budget-friendly treat"
+    ]
+  },
+  {
+    "id": "cafe-013",
+    "name": "Krispy Kreme Café — Fuente",
+    "slug": "krispy-kreme-fuente",
+    "area": "Fuente",
+    "address": "Fuente Osmeña Circle, Cebu City",
+    "lat": 10.3095,
+    "lng": 123.8915,
+    "priceRange": "₱₱",
+    "vibe": "Buzzy & social",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "7:00 AM – 11:00 PM",
+      "tue": "7:00 AM – 11:00 PM",
+      "wed": "7:00 AM – 11:00 PM",
+      "thu": "7:00 AM – 11:00 PM",
+      "fri": "7:00 AM – 12:00 MN",
+      "sat": "7:00 AM – 12:00 MN",
+      "sun": "7:00 AM – 10:00 PM"
+    },
+    "tags": [
+      "open-late",
+      "accessible",
+      "study-friendly",
+      "meals"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "Right at Fuente Circle, so it's accessible from basically anywhere in the city. Not the quietest spot, but the wifi is fast and the donuts help with morale when you're grinding through a 10-chapter reviewer. Open late on weekends. It's a social cafe — you'll probably run into classmates here, which can be good or bad depending on your self-discipline.",
+    "goodFor": [
+      "Group study",
+      "Late-night sessions",
+      "Quick study breaks",
+      "Central meetup point"
+    ]
+  },
+  {
+    "id": "cafe-014",
+    "name": "Café Georg — Escario",
+    "slug": "cafe-georg-escario",
+    "area": "Fuente",
+    "address": "Gov. M. Cuenco Ave, N. Escario St, Cebu City",
+    "lat": 10.3115,
+    "lng": 123.893,
+    "priceRange": "₱₱",
+    "vibe": "Cozy & quiet",
+    "studentDiscount": true,
+    "discountNote": "Student combo meal for ₱149",
+    "hours": {
+      "mon": "7:00 AM – 10:00 PM",
+      "tue": "7:00 AM – 10:00 PM",
+      "wed": "7:00 AM – 10:00 PM",
+      "thu": "7:00 AM – 10:00 PM",
+      "fri": "7:00 AM – 11:00 PM",
+      "sat": "8:00 AM – 11:00 PM",
+      "sun": "8:00 AM – 9:00 PM"
+    },
+    "tags": [
+      "study-friendly",
+      "quiet",
+      "fast-wifi",
+      "cozy"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "quiet",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "Café Georg is that warm, cozy spot along Escario that feels like studying in someone's really nice living room. The interiors are gorgeous, the coffee is above average, and they have a student combo meal that's honestly a steal. Quiet enough for focused work, central enough that getting there isn't a hassle. A solid mid-range pick.",
+    "goodFor": [
+      "Thesis defense prep",
+      "Solo focus time",
+      "Cozy study sessions",
+      "Date study"
+    ]
+  },
+  {
+    "id": "cafe-015",
+    "name": "Bo's Coffee — SM City",
+    "slug": "bos-coffee-sm-city",
+    "area": "Mabolo",
+    "address": "SM City Cebu, Juan Luna Ave, Mabolo, Cebu City",
+    "lat": 10.312,
+    "lng": 123.9165,
+    "priceRange": "₱₱",
+    "vibe": "Buzzy & social",
+    "studentDiscount": false,
+    "discountNote": "",
+    "hours": {
+      "mon": "10:00 AM – 9:00 PM",
+      "tue": "10:00 AM – 9:00 PM",
+      "wed": "10:00 AM – 9:00 PM",
+      "thu": "10:00 AM – 9:00 PM",
+      "fri": "10:00 AM – 10:00 PM",
+      "sat": "10:00 AM – 10:00 PM",
+      "sun": "10:00 AM – 9:00 PM"
+    },
+    "tags": [
+      "local-brand",
+      "accessible",
+      "study-friendly",
+      "fast-wifi"
+    ],
+    "wifiQuality": "fast",
+    "noiseLevel": "moderate",
+    "hasOutlets": true,
+    "petFriendly": false,
+    "photos": [],
+    "description": "The SM City Bo's is perfect when you need to combine errands with studying. Grab your supplies, get your coffee, and settle in. It's inside the mall so it follows mall hours — not ideal for late-night sessions, but great for productive afternoons. Same reliable Bo's quality, same proudly Cebuano beans. Plus, SM has free parking if you drive.",
+    "goodFor": [
+      "Afternoon study",
+      "Quick reviews",
+      "Study + errand combo",
+      "Mall hangouts"
+    ]
+  }
+]
