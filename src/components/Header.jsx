@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router';
-import { Coffee, Menu, X, Heart, ArrowUpRight, Sun, Moon, PlusCircle } from 'lucide-react';
+import { Menu, X, Sun, Moon, Plus } from 'lucide-react';
 import useFavorites from '../hooks/useFavorites';
 import useCustomCafes from '../hooks/useCustomCafes';
 import useTheme from '../hooks/useTheme';
@@ -13,6 +13,7 @@ export default function Header() {
   const location = useLocation();
   const params = new URLSearchParams(location.search);
   const saved = params.get('favorites') === 'true';
+  const mapView = params.get('view') === 'map';
   const { favorites } = useFavorites();
   const { customCafes } = useCustomCafes();
   const { theme, toggleTheme } = useTheme();
@@ -38,29 +39,30 @@ export default function Header() {
       </a>
       <div className="container header-inner">
         <Link to="/" className="brand" onClick={close} aria-label="CebuCafe Finder home">
-          <span className="brand-icon">
-            <Coffee size={22} />
-          </span>
-          <span>
-            CebuCafe<span className="brand-sub">YOUR LOCAL COFFEE GUIDE</span>
-          </span>
+          <span>Cebu Cafes</span>
+          <span className="brand-city">Cebu City</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link to="/" aria-current={location.pathname === '/' && !saved ? 'page' : undefined}>
-            Discover
+          <Link
+            to="/"
+            aria-current={location.pathname === '/' && !saved && !mapView ? 'page' : undefined}
+          >
+            Directory
+          </Link>
+          <Link to="/?view=map" aria-current={mapView ? 'page' : undefined}>
+            Map
           </Link>
           <Link to="/?favorites=true" aria-current={saved ? 'page' : undefined}>
-            <Heart size={15} />
-            Saved cafes{' '}
+            Saved{' '}
             <span className="count" data-testid="saved-count">
               {count}
             </span>
           </Link>
           <Link to="/about" aria-current={location.pathname === '/about' ? 'page' : undefined}>
-            Our approach <ArrowUpRight size={14} />
+            About
           </Link>
           <button type="button" className="nav-action" onClick={() => openSuggestModal('add')}>
-            <PlusCircle size={15} />
+            <Plus size={14} />
             Suggest a cafe
           </button>
         </nav>
@@ -72,7 +74,7 @@ export default function Header() {
             title={themeLabel}
             onClick={toggleTheme}
           >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <button
             ref={menu}
@@ -83,20 +85,23 @@ export default function Header() {
             aria-controls="mobile-nav"
             onClick={() => setOpen(!open)}
           >
-            {open ? <X size={19} /> : <Menu size={19} />}
+            {open ? <X size={18} /> : <Menu size={18} />}
           </button>
         </div>
       </div>
       {open && (
         <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation">
           <Link onClick={close} to="/">
-            Discover
+            Directory
+          </Link>
+          <Link onClick={close} to="/?view=map">
+            Map
           </Link>
           <Link onClick={close} to="/?favorites=true">
-            Saved cafes ({count})
+            Saved ({count})
           </Link>
           <Link onClick={close} to="/about">
-            Our approach
+            About
           </Link>
           <button
             type="button"
@@ -105,7 +110,7 @@ export default function Header() {
               openSuggestModal('add');
             }}
           >
-            <PlusCircle size={16} />
+            <Plus size={15} />
             Suggest a cafe
           </button>
         </nav>

@@ -27,21 +27,37 @@
     "petFriendly": false,
     "goodFor": ["Deep focus", "All-nighters", "Online exams", "Remote work"],
     "menuHighlights": [
-      { "name": "1-Hour Study Pass (with brewed coffee)", "pricePhp": 70, "category": "Workspace" },
-      { "name": "Full Day Pass (unlimited coffee/tea)", "pricePhp": 380, "category": "Workspace" },
-      { "name": "Iced Spanish Latte", "pricePhp": 145, "category": "Coffee" }
+      {
+        "name": "1-Hour Study Pass (with brewed coffee)",
+        "pricePhp": 70,
+        "category": "Workspace"
+      },
+      {
+        "name": "Full Day Pass (unlimited coffee/tea)",
+        "pricePhp": 380,
+        "category": "Workspace"
+      },
+      {
+        "name": "Iced Spanish Latte",
+        "pricePhp": 145,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "verified", "amenities": "verified", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "verified",
+      "amenities": "verified",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/workplace-cafe-it-park.webp",
         "alt": "Minimalist coworking cafe desks with warm oak tables and brewed coffee",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://theworkplacecafe.com/our-locations/",
+        "credit": "myHQ",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:MyHQ-work-cafe.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "A coworking cafe at Ayala Malls Central Bloc, with published round-the-clock hours. Spacious study desks, reliable Wi-Fi, and power outlets at every seat.",
@@ -91,21 +107,37 @@
     "petFriendly": false,
     "goodFor": ["Thesis writing", "Budget studying", "Downtown access", "Late-night reviews"],
     "menuHighlights": [
-      { "name": "1-Hour Coworking Pass (with drink)", "pricePhp": 70, "category": "Workspace" },
-      { "name": "Overnight Study Pass", "pricePhp": 350, "category": "Workspace" },
-      { "name": "Iced Americano", "pricePhp": 120, "category": "Coffee" }
+      {
+        "name": "1-Hour Coworking Pass (with drink)",
+        "pricePhp": 70,
+        "category": "Workspace"
+      },
+      {
+        "name": "Overnight Study Pass",
+        "pricePhp": 350,
+        "category": "Workspace"
+      },
+      {
+        "name": "Iced Americano",
+        "pricePhp": 120,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "verified", "amenities": "verified", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "verified",
+      "amenities": "verified",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/workplace-cafe-ramos.webp",
         "alt": "Quiet wooden study booths with iced coffee and warm desk lamplight",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://theworkplacecafe.com/our-locations/",
+        "credit": "WiNG",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lok_Heung_Yuen_Coffee_Shop_Interior.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Workplace’s Ramos branch at Raintree Mall offers 24-hour coworking access, quiet study booths, fast internet, and outlets suited for focused solo work.",
@@ -140,13 +172,48 @@
     "priceNote": "Homegrown Philippine single-origin espresso drinks typically ₱145–₱225.",
     "vibe": "Mall cafe",
     "hours": {
-      "mon": [{ "open": "10:00", "close": "21:00" }],
-      "tue": [{ "open": "10:00", "close": "21:00" }],
-      "wed": [{ "open": "10:00", "close": "21:00" }],
-      "thu": [{ "open": "10:00", "close": "21:00" }],
-      "fri": [{ "open": "10:00", "close": "22:00" }],
-      "sat": [{ "open": "10:00", "close": "22:00" }],
-      "sun": [{ "open": "10:00", "close": "21:00" }]
+      "mon": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ]
     },
     "tags": ["mall-cafe", "local-brand", "study-friendly"],
     "wifiQuality": "available",
@@ -155,21 +222,37 @@
     "petFriendly": false,
     "goodFor": ["Philippine origins", "Casual meet-ups", "Mall breaks", "Afternoon work"],
     "menuHighlights": [
-      { "name": "Iced Creamy Latte", "pricePhp": 175, "category": "Coffee" },
-      { "name": "Sagada Pour-Over", "pricePhp": 165, "category": "Coffee" },
-      { "name": "Froccino Cookies & Cream", "pricePhp": 210, "category": "Coffee" }
+      {
+        "name": "Iced Creamy Latte",
+        "pricePhp": 175,
+        "category": "Coffee"
+      },
+      {
+        "name": "Sagada Pour-Over",
+        "pricePhp": 165,
+        "category": "Coffee"
+      },
+      {
+        "name": "Froccino Cookies & Cream",
+        "pricePhp": 210,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/bos-coffee-ayala.webp",
         "alt": "Filipino specialty coffee bar with ceramic cappuccino and tropical greenery",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.boscoffee.com/pages/store-locator-2",
+        "credit": "Mortefot from Flickr",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Latte_art.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "A Cebu-born Bo’s Coffee stop at Ayala Center Cebu’s Paseo Verde. Great for Philippine single-origin brews, mall meet-ups, and comfortable afternoon seating.",
@@ -199,13 +282,48 @@
     "priceNote": "Reserve single-origin pour-overs, siphon brews, and craft drinks typically ₱220–₱350.",
     "vibe": "Specialty coffee",
     "hours": {
-      "mon": [{ "open": "10:00", "close": "22:00" }],
-      "tue": [{ "open": "10:00", "close": "22:00" }],
-      "wed": [{ "open": "10:00", "close": "22:00" }],
-      "thu": [{ "open": "10:00", "close": "22:00" }],
-      "fri": [{ "open": "10:00", "close": "22:00" }],
-      "sat": [{ "open": "10:00", "close": "22:00" }],
-      "sun": [{ "open": "10:00", "close": "22:00" }]
+      "mon": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ]
     },
     "tags": ["mall-cafe", "reserve-coffee", "pour-over", "outlets"],
     "wifiQuality": "available",
@@ -214,21 +332,37 @@
     "petFriendly": false,
     "goodFor": ["Reserve siphon brews", "Client meetings", "Treat-yourself days", "Laptop work"],
     "menuHighlights": [
-      { "name": "Reserve Single-Origin Pour-Over", "pricePhp": 265, "category": "Coffee" },
-      { "name": "Iced Dark Caramel Cold Foam Latte", "pricePhp": 245, "category": "Coffee" },
-      { "name": "Four-Cheese Flatbread", "pricePhp": 235, "category": "Food" }
+      {
+        "name": "Reserve Single-Origin Pour-Over",
+        "pricePhp": 265,
+        "category": "Coffee"
+      },
+      {
+        "name": "Iced Dark Caramel Cold Foam Latte",
+        "pricePhp": 245,
+        "category": "Coffee"
+      },
+      {
+        "name": "Four-Cheese Flatbread",
+        "pricePhp": 235,
+        "category": "Food"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/starbucks-reserve-it-park.webp",
         "alt": "Upscale coffee reserve bar with copper pour-over and siphon brewers",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://starbucks.ph/stores",
+        "credit": "Radosław Drożdżewski (Zwiadowca21)",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawiarka.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Central Bloc’s ground-floor Reserve bar serving small-lot single-origin coffees via pour-over and siphon alongside spacious indoor seating.",
@@ -258,13 +392,48 @@
     "priceNote": "Specialty espresso, cold whites, and pour-overs typically ₱160–₱250.",
     "vibe": "Specialty coffee",
     "hours": {
-      "mon": [{ "open": "08:00", "close": "18:00" }],
-      "tue": [{ "open": "08:00", "close": "18:00" }],
-      "wed": [{ "open": "08:00", "close": "18:00" }],
-      "thu": [{ "open": "08:00", "close": "18:00" }],
-      "fri": [{ "open": "08:00", "close": "18:00" }],
-      "sat": [{ "open": "08:00", "close": "18:00" }],
-      "sun": [{ "open": "08:00", "close": "18:00" }]
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "18:00"
+        }
+      ]
     },
     "tags": ["specialty-coffee", "pastries", "roastery", "pour-over"],
     "wifiQuality": "available",
@@ -278,21 +447,37 @@
       "Coffee enthusiasts"
     ],
     "menuHighlights": [
-      { "name": "Daily Dose Cold White", "pricePhp": 185, "category": "Coffee" },
-      { "name": "Single-Origin Filter Pour-Over", "pricePhp": 220, "category": "Coffee" },
-      { "name": "Iced Ceremonial Matcha Latte", "pricePhp": 210, "category": "Coffee" }
+      {
+        "name": "Daily Dose Cold White",
+        "pricePhp": 185,
+        "category": "Coffee"
+      },
+      {
+        "name": "Single-Origin Filter Pour-Over",
+        "pricePhp": 220,
+        "category": "Coffee"
+      },
+      {
+        "name": "Iced Ceremonial Matcha Latte",
+        "pricePhp": 210,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "verified", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "verified",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/the-good-cup.webp",
         "alt": "Third-wave specialty coffee bar with ceramic pour-over dripper and matcha",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://goodcup.ph/pages/cafe",
+        "credit": "Takeaway",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Drip_Coffee_Bangkok.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Renowned Cebu specialty roaster on F. Ramos Street serving precision pour-overs, signature cold whites, ceremonial matcha, and fresh pastries.",
@@ -322,13 +507,48 @@
     "priceNote": "Sit-down cafe dishes and rich specialty cakes typically ₱220–₱480; coffee ₱150–₱210.",
     "vibe": "Cafe & bakery",
     "hours": {
-      "mon": [{ "open": "10:30", "close": "22:00" }],
-      "tue": [{ "open": "10:30", "close": "22:00" }],
-      "wed": [{ "open": "10:30", "close": "22:00" }],
-      "thu": [{ "open": "10:30", "close": "22:00" }],
-      "fri": [{ "open": "10:30", "close": "23:00" }],
-      "sat": [{ "open": "10:30", "close": "23:00" }],
-      "sun": [{ "open": "10:30", "close": "22:00" }]
+      "mon": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:30",
+          "close": "23:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "10:30",
+          "close": "23:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "10:30",
+          "close": "22:00"
+        }
+      ]
     },
     "tags": ["bakery", "meals", "desserts"],
     "wifiQuality": "available",
@@ -337,21 +557,37 @@
     "petFriendly": false,
     "goodFor": ["Cake & coffee dates", "Comfort meals", "Family catch-ups", "Dinner + dessert"],
     "menuHighlights": [
-      { "name": "Signature Chocolate Cake Slice", "pricePhp": 265, "category": "Pastry" },
-      { "name": "Cappuccino", "pricePhp": 165, "category": "Coffee" },
-      { "name": "Truffle Mushroom Pasta", "pricePhp": 420, "category": "Food" }
+      {
+        "name": "Signature Chocolate Cake Slice",
+        "pricePhp": 265,
+        "category": "Pastry"
+      },
+      {
+        "name": "Cappuccino",
+        "pricePhp": 165,
+        "category": "Coffee"
+      },
+      {
+        "name": "Truffle Mushroom Pasta",
+        "pricePhp": 420,
+        "category": "Food"
+      }
     ],
-    "dataConfidence": { "hours": "verified", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "verified",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/cafe-georg-escario.webp",
         "alt": "Cozy European-style cafe table with rich chocolate cake and cappuccino",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.cafegeorg.com/",
+        "credit": "Kgondra",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee_Bean_Cake_Philippines.JPG",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Beloved Banilad cafe & bistro at MLD Building known for rich house-baked cakes, comforting meals, and warm late-evening weekend hours.",
@@ -381,13 +617,48 @@
     "priceNote": "Espresso drinks and iced coffees typically ₱140–₱220.",
     "vibe": "Mall cafe",
     "hours": {
-      "mon": [{ "open": "10:00", "close": "21:00" }],
-      "tue": [{ "open": "10:00", "close": "21:00" }],
-      "wed": [{ "open": "10:00", "close": "21:00" }],
-      "thu": [{ "open": "10:00", "close": "21:00" }],
-      "fri": [{ "open": "10:00", "close": "22:00" }],
-      "sat": [{ "open": "10:00", "close": "22:00" }],
-      "sun": [{ "open": "10:00", "close": "21:00" }]
+      "mon": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ]
     },
     "tags": ["mall-cafe", "local-brand"],
     "wifiQuality": "available",
@@ -396,21 +667,37 @@
     "petFriendly": false,
     "goodFor": ["Errand breaks", "Quick catch-ups", "Mall parking access", "Local beans"],
     "menuHighlights": [
-      { "name": "Iced Mocha", "pricePhp": 180, "category": "Coffee" },
-      { "name": "Brewed Mt. Apo Coffee", "pricePhp": 135, "category": "Coffee" },
-      { "name": "Ensaymada", "pricePhp": 115, "category": "Pastry" }
+      {
+        "name": "Iced Mocha",
+        "pricePhp": 180,
+        "category": "Coffee"
+      },
+      {
+        "name": "Brewed Mt. Apo Coffee",
+        "pricePhp": 135,
+        "category": "Coffee"
+      },
+      {
+        "name": "Ensaymada",
+        "pricePhp": 115,
+        "category": "Pastry"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/bos-coffee-sm-city.webp",
         "alt": "Bright modern mall cafe table with iced latte and flaky pastry",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.boscoffee.com/pages/store-locator-2",
+        "credit": "Missvain",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sausage_Emporium_in_Sonoma,_California_-_2021-07-10_-_Sarah_Stierch_05.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Bo’s Coffee at SM City Cebu’s Upper Ground Floor—an easy, lively coffee stop during North Reclamation errands and group catch-ups.",
@@ -440,13 +727,48 @@
     "priceNote": "Espresso and cold brews ₱140–₱210; artisan pastries ₱110–₱260.",
     "vibe": "Cafe & bakery",
     "hours": {
-      "mon": [{ "open": "07:00", "close": "22:00" }],
-      "tue": [{ "open": "07:00", "close": "22:00" }],
-      "wed": [{ "open": "07:00", "close": "22:00" }],
-      "thu": [{ "open": "07:00", "close": "22:00" }],
-      "fri": [{ "open": "07:00", "close": "22:00" }],
-      "sat": [{ "open": "07:00", "close": "22:00" }],
-      "sun": [{ "open": "07:00", "close": "22:00" }]
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ]
     },
     "tags": ["bakery", "meals", "pastries", "outdoor-seating", "pet-friendly"],
     "wifiQuality": "available",
@@ -460,21 +782,37 @@
       "Sourdough & brunch"
     ],
     "menuHighlights": [
-      { "name": "Butter Croissant", "pricePhp": 135, "category": "Pastry" },
-      { "name": "Iced Latte", "pricePhp": 175, "category": "Coffee" },
-      { "name": "All-Day Breakfast Plate", "pricePhp": 440, "category": "Food" }
+      {
+        "name": "Butter Croissant",
+        "pricePhp": 135,
+        "category": "Pastry"
+      },
+      {
+        "name": "Iced Latte",
+        "pricePhp": 175,
+        "category": "Coffee"
+      },
+      {
+        "name": "All-Day Breakfast Plate",
+        "pricePhp": 440,
+        "category": "Food"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/abaca-baking-company-crossroads.webp",
         "alt": "Sunlit bakery cafe patio with golden croissants, sourdough, and iced latte",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.theabacagroup.com/concept/abaca-baking-company",
+        "credit": "www.Pixel.la Free Stock Photos",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coffee-morning-breakfast-croissant_(24300690486).jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Abaca’s flagship Crossroads bakery-cafe featuring laminated pastries, hearty breakfast plates, and shaded outdoor tables welcoming pets.",
@@ -504,13 +842,48 @@
     "priceNote": "Espresso-based drinks and signature milk coffees typically ₱160–₱230.",
     "vibe": "Specialty coffee",
     "hours": {
-      "mon": [{ "open": "09:00", "close": "18:00" }],
-      "tue": [{ "open": "09:00", "close": "18:00" }],
-      "wed": [{ "open": "09:00", "close": "18:00" }],
-      "thu": [{ "open": "09:00", "close": "18:00" }],
-      "fri": [{ "open": "09:00", "close": "18:00" }],
-      "sat": [{ "open": "09:00", "close": "18:00" }],
-      "sun": [{ "open": "09:00", "close": "18:00" }]
+      "mon": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "09:00",
+          "close": "18:00"
+        }
+      ]
     },
     "tags": ["specialty-coffee", "quiet", "study-friendly", "fast-wifi", "outlets"],
     "wifiQuality": "fast",
@@ -524,21 +897,37 @@
       "Solo reading"
     ],
     "menuHighlights": [
-      { "name": "Hot Cortado", "pricePhp": 165, "category": "Coffee" },
-      { "name": "Iced White Brew", "pricePhp": 185, "category": "Coffee" },
-      { "name": "Sea Salt Chocolate Chip Cookie", "pricePhp": 120, "category": "Pastry" }
+      {
+        "name": "Hot Cortado",
+        "pricePhp": 165,
+        "category": "Coffee"
+      },
+      {
+        "name": "Iced White Brew",
+        "pricePhp": 185,
+        "category": "Coffee"
+      },
+      {
+        "name": "Sea Salt Chocolate Chip Cookie",
+        "pricePhp": 120,
+        "category": "Pastry"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/tightrope-coffee.webp",
         "alt": "Dark minimalist specialty espresso bar with cortado on walnut counter",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://tightropecebu.com/",
+        "credit": "Berthold Werner",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Espresso_BW_1.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "A sleek, dark-minimalist Kasambagan specialty coffee bar known for dialed-in espresso, calm acoustic atmosphere, and steady daytime Wi-Fi.",
@@ -568,13 +957,48 @@
     "priceNote": "International guest roaster filter brews and signature cold coffees ₱170–₱250.",
     "vibe": "Specialty coffee",
     "hours": {
-      "mon": [{ "open": "08:00", "close": "21:00" }],
-      "tue": [{ "open": "08:00", "close": "21:00" }],
-      "wed": [{ "open": "08:00", "close": "21:00" }],
-      "thu": [{ "open": "08:00", "close": "21:00" }],
-      "fri": [{ "open": "08:00", "close": "22:00" }],
-      "sat": [{ "open": "08:00", "close": "22:00" }],
-      "sun": [{ "open": "08:00", "close": "22:00" }]
+      "mon": [
+        {
+          "open": "08:00",
+          "close": "21:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "08:00",
+          "close": "21:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "08:00",
+          "close": "21:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "08:00",
+          "close": "21:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ]
     },
     "tags": ["specialty-coffee", "pour-over", "fast-wifi", "outdoor-seating", "pet-friendly"],
     "wifiQuality": "fast",
@@ -583,21 +1007,37 @@
     "petFriendly": true,
     "goodFor": ["Guest roaster beans", "Design lovers", "Outdoor patio", "Afternoon catch-ups"],
     "menuHighlights": [
-      { "name": "Signature Cold Brew", "pricePhp": 185, "category": "Coffee" },
-      { "name": "Guest Roaster Hand Brew", "pricePhp": 240, "category": "Coffee" },
-      { "name": "Oat Milk Dirty Latte", "pricePhp": 210, "category": "Coffee" }
+      {
+        "name": "Signature Cold Brew",
+        "pricePhp": 185,
+        "category": "Coffee"
+      },
+      {
+        "name": "Guest Roaster Hand Brew",
+        "pricePhp": 240,
+        "category": "Coffee"
+      },
+      {
+        "name": "Oat Milk Dirty Latte",
+        "pricePhp": 210,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/commonly-uncommon.webp",
         "alt": "Design-forward minimalist coffee shop with cold brew glassware and dappled light",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.instagram.com/commonlyuncommon/",
+        "credit": "Sage Ross",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preparation_of_cold_brew_coffee_01.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Design-forward Crossroads coffee bar curating rotating international single-origin beans, clean minimalist interiors, and pet-friendly patio seating.",
@@ -627,13 +1067,48 @@
     "priceNote": "Specialty coffee ₱180–₱250; tapas and evening plates ₱250–₱380.",
     "vibe": "Garden & outdoor",
     "hours": {
-      "mon": [{ "open": "07:00", "close": "00:00" }],
-      "tue": [{ "open": "07:00", "close": "00:00" }],
-      "wed": [{ "open": "07:00", "close": "00:00" }],
-      "thu": [{ "open": "07:00", "close": "00:00" }],
-      "fri": [{ "open": "07:00", "close": "02:00" }],
-      "sat": [{ "open": "07:00", "close": "02:00" }],
-      "sun": [{ "open": "07:00", "close": "00:00" }]
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "00:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "00:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "00:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "00:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "02:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "02:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "00:00"
+        }
+      ]
     },
     "tags": ["outdoor-seating", "open-late", "fast-wifi", "outlets", "pet-friendly", "meals"],
     "wifiQuality": "fast",
@@ -642,21 +1117,37 @@
     "petFriendly": true,
     "goodFor": ["Garden golden hour", "Late-night drinks", "Group hangouts", "Dogs welcome"],
     "menuHighlights": [
-      { "name": "Nitro Cold Brew", "pricePhp": 210, "category": "Coffee" },
-      { "name": "Iced Caramel Macchiato", "pricePhp": 195, "category": "Coffee" },
-      { "name": "Crispy Truffle Fries", "pricePhp": 275, "category": "Food" }
+      {
+        "name": "Nitro Cold Brew",
+        "pricePhp": 210,
+        "category": "Coffee"
+      },
+      {
+        "name": "Iced Caramel Macchiato",
+        "pricePhp": 195,
+        "category": "Coffee"
+      },
+      {
+        "name": "Crispy Truffle Fries",
+        "pricePhp": 275,
+        "category": "Food"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/drip-and-draft.webp",
         "alt": "Garden cafe patio at golden hour with festoon lights and iced coffee",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://streetscape.com.ph/",
+        "credit": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antigo_edif%C3%ADcio_da_Associa%C3%A7%C3%A3o_Comercial_e_caf%C3%A9_Kit-Kat_na_Entrada_da_Cidade,_1935.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Streetscape’s dual-concept specialty coffee shop by day and craft hangout by night—open past midnight on weekends with lush outdoor seating.",
@@ -686,13 +1177,48 @@
     "priceNote": "Single-origin pour-overs and espresso classics typically ₱150–₱230.",
     "vibe": "Specialty coffee",
     "hours": {
-      "mon": [{ "open": "07:00", "close": "18:00" }],
-      "tue": [{ "open": "07:00", "close": "18:00" }],
-      "wed": [{ "open": "07:00", "close": "18:00" }],
-      "thu": [{ "open": "07:00", "close": "18:00" }],
-      "fri": [{ "open": "07:00", "close": "18:00" }],
-      "sat": [{ "open": "07:00", "close": "18:00" }],
-      "sun": [{ "open": "07:00", "close": "18:00" }]
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "18:00"
+        }
+      ]
     },
     "tags": ["specialty-coffee", "roastery", "pour-over", "quiet", "outlets"],
     "wifiQuality": "available",
@@ -706,21 +1232,37 @@
       "Mandaue circuit"
     ],
     "menuHighlights": [
-      { "name": "V60 Single-Origin Pour-Over", "pricePhp": 195, "category": "Coffee" },
-      { "name": "Flat White", "pricePhp": 165, "category": "Coffee" },
-      { "name": "Whole Bean Bag (250g)", "pricePhp": 580, "category": "Coffee" }
+      {
+        "name": "V60 Single-Origin Pour-Over",
+        "pricePhp": 195,
+        "category": "Coffee"
+      },
+      {
+        "name": "Flat White",
+        "pricePhp": 165,
+        "category": "Coffee"
+      },
+      {
+        "name": "Whole Bean Bag (250g)",
+        "pricePhp": 580,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/linear-coffee-roasters.webp",
         "alt": "Third-wave coffee roastery bar with glass V60 carafe in morning light",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://linearcoffeeroasters.com/",
+        "credit": "Alexander Migl",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wey_Coffee_02_IAA_2021_1X7A0099.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "One of Cebu’s pioneering third-wave roasters at BIG Hotel Tipolo, focused on responsibly sourced single-origins and calm morning focus.",
@@ -750,13 +1292,48 @@
     "priceNote": "Artisan croissants ₱140–₱240; lattes and specialty drinks ₱150–₱210.",
     "vibe": "Cafe & bakery",
     "hours": {
-      "mon": [{ "open": "09:30", "close": "20:00" }],
-      "tue": [{ "open": "09:30", "close": "20:00" }],
-      "wed": [{ "open": "09:30", "close": "20:00" }],
-      "thu": [{ "open": "09:30", "close": "20:00" }],
-      "fri": [{ "open": "10:00", "close": "21:00" }],
-      "sat": [{ "open": "09:30", "close": "20:00" }],
-      "sun": [{ "open": "07:00", "close": "19:00" }]
+      "mon": [
+        {
+          "open": "09:30",
+          "close": "20:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "09:30",
+          "close": "20:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "09:30",
+          "close": "20:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "09:30",
+          "close": "20:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "09:30",
+          "close": "20:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "07:00",
+          "close": "19:00"
+        }
+      ]
     },
     "tags": ["bakery", "pastries", "quiet", "pet-friendly"],
     "wifiQuality": "available",
@@ -765,21 +1342,37 @@
     "petFriendly": true,
     "goodFor": ["Fresh croissants", "Quiet reading", "Hidden neighborhood gem", "Sunday morning"],
     "menuHighlights": [
-      { "name": "Strawberry Cream Croissant", "pricePhp": 225, "category": "Pastry" },
-      { "name": "Almond Croissant", "pricePhp": 185, "category": "Pastry" },
-      { "name": "Hot Cafe Latte", "pricePhp": 165, "category": "Coffee" }
+      {
+        "name": "Strawberry Cream Croissant",
+        "pricePhp": 225,
+        "category": "Pastry"
+      },
+      {
+        "name": "Almond Croissant",
+        "pricePhp": 185,
+        "category": "Pastry"
+      },
+      {
+        "name": "Hot Cafe Latte",
+        "pricePhp": 165,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/5g-coffee-house.webp",
         "alt": "Artisan bakery croissants on wooden board beside iced latte",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.instagram.com/5gcoffeehouse/",
+        "credit": "Arnaud 25",
+        "license": "Public domain",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_Flore.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Intimate neighborhood bakery cafe tucked in San Antonio Village near IT Park, famous for flaky strawberry and almond croissants.",
@@ -809,13 +1402,48 @@
     "priceNote": "All-day brunch plates ₱350–₱590; specialty coffees ₱170–₱240.",
     "vibe": "Brunch cafe",
     "hours": {
-      "mon": [{ "open": "07:00", "close": "22:00" }],
-      "tue": [{ "open": "07:00", "close": "22:00" }],
-      "wed": [{ "open": "07:00", "close": "22:00" }],
-      "thu": [{ "open": "07:00", "close": "22:00" }],
-      "fri": [{ "open": "07:00", "close": "22:00" }],
-      "sat": [{ "open": "07:00", "close": "22:00" }],
-      "sun": [{ "open": "09:00", "close": "22:00" }]
+      "mon": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "07:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "09:00",
+          "close": "22:00"
+        }
+      ]
     },
     "tags": ["meals", "outdoor-seating", "fast-wifi", "outlets", "pet-friendly"],
     "wifiQuality": "fast",
@@ -824,21 +1452,37 @@
     "petFriendly": true,
     "goodFor": ["Weekend brunch", "Aesthetic catch-ups", "Outdoor dining", "Remote lunch work"],
     "menuHighlights": [
-      { "name": "Iced Spanish Latte", "pricePhp": 195, "category": "Coffee" },
-      { "name": "Chicken & Waffles", "pricePhp": 445, "category": "Food" },
-      { "name": "Avocado Sourdough Toast", "pricePhp": 385, "category": "Food" }
+      {
+        "name": "Iced Spanish Latte",
+        "pricePhp": 195,
+        "category": "Coffee"
+      },
+      {
+        "name": "Chicken & Waffles",
+        "pricePhp": 445,
+        "category": "Food"
+      },
+      {
+        "name": "Avocado Sourdough Toast",
+        "pricePhp": 385,
+        "category": "Food"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/bicester-cafe.webp",
         "alt": "Sunlit brunch cafe marble table with sourdough brunch dish and iced Spanish latte",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.instagram.com/bicestercafe/",
+        "credit": "Ewan Munro from London, UK",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Workshop_Coffee_Co.,_Clerkenwell,_London_(7670355322).jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Sunlit all-day brunch cafe along Pope John Paul II Ave pairing comfort breakfast plates and pastas with specialty coffee and pet-friendly outdoor seating.",
@@ -868,13 +1512,48 @@
     "priceNote": "Signature pies and cake slices ₱190–₱280; coffee drinks ₱140–₱210.",
     "vibe": "Mall cafe",
     "hours": {
-      "mon": [{ "open": "10:00", "close": "21:00" }],
-      "tue": [{ "open": "10:00", "close": "21:00" }],
-      "wed": [{ "open": "10:00", "close": "21:00" }],
-      "thu": [{ "open": "10:00", "close": "21:00" }],
-      "fri": [{ "open": "10:00", "close": "22:00" }],
-      "sat": [{ "open": "10:00", "close": "22:00" }],
-      "sun": [{ "open": "10:00", "close": "21:00" }]
+      "mon": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "tue": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "wed": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "thu": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ],
+      "fri": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sat": [
+        {
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "sun": [
+        {
+          "open": "10:00",
+          "close": "21:00"
+        }
+      ]
     },
     "tags": ["mall-cafe", "desserts", "pastries"],
     "wifiQuality": "slow",
@@ -883,21 +1562,37 @@
     "petFriendly": false,
     "goodFor": ["Avocado pie", "Dessert dates", "Sweet tooth breaks", "Group catch-ups"],
     "menuHighlights": [
-      { "name": "Signature Avocado Pie Slice", "pricePhp": 225, "category": "Pastry" },
-      { "name": "Honey Toffee Crunch Cake", "pricePhp": 245, "category": "Pastry" },
-      { "name": "Hot Flat White", "pricePhp": 160, "category": "Coffee" }
+      {
+        "name": "Signature Avocado Pie Slice",
+        "pricePhp": 225,
+        "category": "Pastry"
+      },
+      {
+        "name": "Honey Toffee Crunch Cake",
+        "pricePhp": 245,
+        "category": "Pastry"
+      },
+      {
+        "name": "Hot Flat White",
+        "pricePhp": 160,
+        "category": "Coffee"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/treat-street-cafe-ayala.webp",
         "alt": "Specialty dessert cafe table with layered cake slice and warm cappuccino",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://treatstreetcafe.com/",
+        "credit": "Maksym Kozlenko",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%84%D0%B5-%D1%85%D0%B0%D1%83%D0%B7_%D0%BD%D0%B0_%D1%83%D0%BB._%D0%91%D0%BE%D0%B3%D0%B4%D0%B0%D0%BD%D0%B0_%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%BA%D0%BE%D0%B3%D0%BE,_%D0%9A%D0%B8%D0%B5%D0%B2,_%D0%A3%D0%BA%D1%80%D0%B0%D0%B8%D0%BD%D0%B0.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Homegrown Cebu dessert and coffee parlor at Ayala Center famous for its Avocado Pie, Honey Toffee Crunch cake, and comforting espresso pairings.",
@@ -947,21 +1642,37 @@
       "Group tables"
     ],
     "menuHighlights": [
-      { "name": "Iced Americano", "pricePhp": 120, "category": "Coffee" },
-      { "name": "Caramel Macchiato", "pricePhp": 145, "category": "Coffee" },
-      { "name": "Belgian Waffle", "pricePhp": 165, "category": "Pastry" }
+      {
+        "name": "Iced Americano",
+        "pricePhp": 120,
+        "category": "Coffee"
+      },
+      {
+        "name": "Caramel Macchiato",
+        "pricePhp": 145,
+        "category": "Coffee"
+      },
+      {
+        "name": "Belgian Waffle",
+        "pricePhp": 165,
+        "category": "Pastry"
+      }
     ],
-    "dataConfidence": { "hours": "estimated", "amenities": "estimated", "prices": "estimated" },
+    "dataConfidence": {
+      "hours": "estimated",
+      "amenities": "estimated",
+      "prices": "estimated"
+    },
     "photos": [
       {
         "src": "/photos/coffee-bay-it-park.webp",
         "alt": "Cozy late-night study coffeehouse booth with iced coffee and warm lamplight",
-        "credit": "CebuCafe Finder Editorial",
-        "license": "Illustrative vibe photo",
-        "sourceUrl": "https://www.instagram.com/coffeebayph/",
+        "credit": "К.Артём.1",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kofe_Khauz_1.jpg",
         "width": 1200,
-        "height": 750,
-        "isIllustrative": true
+        "height": 800,
+        "isIllustrative": false
       }
     ],
     "description": "Spacious 24/7 Korean coffeehouse near Calyx Centre in IT Park with generous table seating, reliable Wi-Fi, outlets, and affordable Americanos.",

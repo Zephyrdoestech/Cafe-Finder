@@ -21,9 +21,8 @@ body {
   min-width: 320px;
   background: var(--bg);
   color: var(--text);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 button,
@@ -55,7 +54,7 @@ button {
 
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: 0.55;
 }
 
 h1,
@@ -73,34 +72,26 @@ h2,
 h3 {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-variation-settings: 'SOFT' 40;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.12;
 }
 
 h2 {
-  font-size: clamp(26px, 3vw, 34px);
-  line-height: 1.18;
-  letter-spacing: -0.025em;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.22;
 }
 
 h3 {
-  font-size: 22px;
-  line-height: 1.24;
-  letter-spacing: -0.015em;
+  font-size: 19px;
+  line-height: 1.28;
 }
 
 p {
-  line-height: 1.65;
-}
-
-em {
-  color: var(--accent-text);
-  font-style: italic;
-  font-weight: 400;
+  line-height: 1.6;
 }
 
 svg {
@@ -108,18 +99,12 @@ svg {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline-offset: 1px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 #main {
-  min-height: 68vh;
+  min-height: 70vh;
 }
 
 #main:focus {
@@ -139,20 +124,21 @@ textarea:focus-visible {
 }
 
 .container {
-  width: min(1200px, calc(100% - 64px));
+  width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
 }
 
 .skip-link {
   position: fixed;
   top: -80px;
-  left: 20px;
-  padding: 12px 20px;
+  left: 16px;
+  padding: 10px 16px;
   background: var(--bg-elevated);
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   z-index: 9999;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -160,34 +146,15 @@ textarea:focus-visible {
   top: 12px;
 }
 
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  font-weight: 700;
-  color: var(--text-subtle);
-  text-transform: uppercase;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.eyebrow > span.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
 .fine-print {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-subtle);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 @media (max-width: 768px) {
   .container {
-    width: min(1200px, calc(100% - 32px));
+    width: min(1180px, calc(100% - 32px));
   }
 }
 

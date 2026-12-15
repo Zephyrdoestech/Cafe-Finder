@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { Check, Copy, PlusCircle, Flag, X } from 'lucide-react';
+import { Check, Copy, Plus, Flag, X } from 'lucide-react';
 
 export default function SuggestModal({
   initialTab = 'add',
@@ -64,8 +64,8 @@ export default function SuggestModal({
   const handleReportSubmit = async (e) => {
     e.preventDefault();
     const summary = [
-      `CebuCafe Finder — Update Report`,
-      `Cafe: ${reportCafe.trim() || 'General guide'}`,
+      `Cebu Cafes — Update Report`,
+      `Cafe: ${reportCafe.trim() || 'General directory'}`,
       `Category: ${reportType}`,
       `Details: ${reportDetails.trim() || 'No extra details provided.'}`,
       `Date: ${new Date().toISOString().slice(0, 10)}`,
@@ -94,14 +94,9 @@ export default function SuggestModal({
         aria-labelledby="suggest-modal-title"
       >
         <div className="modal-header">
-          <div>
-            <div className="eyebrow">COMMUNITY & LOCAL GUIDE</div>
-            <h2 id="suggest-modal-title">
-              {tab === 'add' ? 'Add a cafe to your guide' : 'Report an update'}
-            </h2>
-          </div>
+          <h2 id="suggest-modal-title">{tab === 'add' ? 'Add a cafe' : 'Report an update'}</h2>
           <button type="button" className="icon-button" aria-label="Close dialog" onClick={onClose}>
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
@@ -113,7 +108,7 @@ export default function SuggestModal({
             className={`chip ${tab === 'add' ? 'selected' : ''}`}
             onClick={() => setTab('add')}
           >
-            <PlusCircle size={14} />
+            <Plus size={14} />
             Add a local cafe
           </button>
           <button
@@ -131,12 +126,9 @@ export default function SuggestModal({
         {tab === 'add' ? (
           createdCafe ? (
             <div className="empty-state" style={{ margin: 0 }}>
-              <Check size={34} />
-              <h3>{createdCafe.name} added!</h3>
-              <p>
-                Saved locally in your browser. It now appears in search, filters, and your Saved
-                guide.
-              </p>
+              <Check size={28} />
+              <h3>{createdCafe.name} added</h3>
+              <p>Saved in this browser. It now appears in search and filters.</p>
               <div className="detail-actions">
                 <Link className="button primary" to={`/cafe/${createdCafe.slug}`} onClick={onClose}>
                   View cafe page
@@ -176,7 +168,7 @@ export default function SuggestModal({
                 />
               </label>
               <label className="form-field">
-                Vibe
+                Category
                 <select value={vibe} onChange={(e) => setVibe(e.target.value)}>
                   <option value="Specialty coffee">Specialty coffee</option>
                   <option value="Coworking cafe">Coworking cafe</option>
@@ -240,18 +232,18 @@ export default function SuggestModal({
                 </label>
               </div>
               <label className="form-field full-span">
-                Short description
+                Notes
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="What makes this Cebu spot worth visiting?"
+                  placeholder="Short description of the cafe…"
                 />
               </label>
               {formError && <p className="notice full-span">{formError}</p>}
               <div className="detail-actions full-span">
                 <button type="submit" className="button primary">
-                  <PlusCircle size={16} />
+                  <Plus size={15} />
                   Add to my guide
                 </button>
                 <button type="button" className="button" onClick={onClose}>
@@ -289,7 +281,7 @@ export default function SuggestModal({
                 required
                 value={reportDetails}
                 onChange={(e) => setReportDetails(e.target.value)}
-                placeholder="Share updated opening hours, menu price changes, or outlet details…"
+                placeholder="Share updated opening hours, prices, or outlet details…"
               />
             </label>
             {reportMessage && (
@@ -299,7 +291,7 @@ export default function SuggestModal({
             )}
             {reportPayload && (
               <label className="form-field full-span">
-                Formatted update summary
+                Formatted summary
                 <textarea
                   readOnly
                   rows={4}
@@ -310,7 +302,7 @@ export default function SuggestModal({
             )}
             <div className="detail-actions full-span">
               <button type="submit" className="button primary">
-                <Copy size={16} />
+                <Copy size={15} />
                 Copy update report
               </button>
               <button type="button" className="button" onClick={onClose}>

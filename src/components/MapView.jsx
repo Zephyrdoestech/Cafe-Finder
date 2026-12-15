@@ -1,59 +1,12 @@
-import { useState, useEffect, useMemo, useRef } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import { Link, useLocation } from 'react-router';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import { MapPin, ArrowUpRight } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { Map as MapLibreMap, NavigationControl, Popup, Marker, LngLatBounds } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { ArrowUpRight, KeyRound, MapPin } from 'lucide-react';
 import OpenStatus from './OpenStatus';
+import useMapTilerKey from '../hooks/useMapTilerKey';
 import { hasCoordinates } from '../utils/discovery';
-import { getOpenStatus } from '../utils/hours';
-
-function createPinIcon(priceRange, isOpen, isHighlighted) {
-  const label = priceRange || '☕';
-  return L.divIcon({
-    className: 'cafe-pin',
-    html: `<span class="cafe-pin-pill ${isHighlighted ? 'active' : ''}"><span class="cafe-pin-dot ${isOpen ? '' : 'closed'}"></span>${label}</span>`,
-    iconSize: [48, 28],
-    iconAnchor: [24, 14],
-  });
-}
-
-const userIcon = L.divIcon({
-  className: 'cafe-pin',
-  html: '<div class="user-location-pin" aria-label="Your location"></div>',
-  iconSize: [16, 16],
-  iconAnchor: [8, 8],
-});
-
-function MapBehavior({ cafes, selected }) {
-  const map = useMap();
-  const mappedKey = cafes.map((c) => c.id).join(',');
-
-  useEffect(() => {
-    if (cafes.length) {
-      map.fitBounds(
-        cafes.map((c) => [c.lat, c.lng]),
-        { padding: [40, 40], maxZoom: 15, animate: false },
-      );
-    }
-    const observer = new ResizeObserver(() => map.invalidateSize());
-    observer.observe(map.getContainer());
-    return () => observer.disconnect();
-    // Only re-fit when the set of mapped cafe IDs changes, not on timer ticks or favorites.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, mappedKey]);
-
-  useEffect(() => {
-    const cafe = cafes.find((c) => c.id === selected);
-    if (cafe) {
-      map.flyTo([cafe.lat, cafe.lng], 16, {
-        animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      });
-    }
-  }, [map, cafes, selected]);
-
-  return null;
-}
+import { mapTilerStyleUrl } from '../utils/maptiler';
 
 export default function MapView({
   cafes,
@@ -63,159 +16,235 @@ export default function MapView({
   theme = 'light',
 }) {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { apiKey, isFromEnv, saveKey, clearKey } = useMapTilerKey();
+
+  const [keyInput, setKeyInput] = useState('');
   const [selected, setSelected] = useState(null);
-  const [hovered, setHovered] = useState(null);
-  const [useOsmFallback, setUseOsmFallback] = useState(false);
-  const [tileError, setTileError] = useState(false);
-  const [retry, setRetry] = useState(0);
-  const markers = useRef({});
+  const [mapError, setMapError] = useState('');
+
+  const mapContainerRef = useRef(null);
+  const mapInstanceRef = useRef(null);
+  const markersRef = useRef({});
+  const popupRef = useRef(null);
+  const userMarkerRef = useRef(null);
+
   const mapped = useMemo(() => cafes.filter(hasCoordinates), [cafes]);
+  const mappedKey = mapped.map((c) => c.id).join(',');
   const active = mapped.some((c) => c.id === selected) ? selected : null;
+  const fromPath = location.pathname === '/' ? location.pathname + location.search : '/';
 
-  const tileUrl = useOsmFallback
-    ? 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
-    : theme === 'dark'
-      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+  useEffect(() => {
+    if (!apiKey || !mapContainerRef.current) return undefined;
 
-  const attribution = useOsmFallback
-    ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    : '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+    let cancelled = false;
+    const styleUrl = mapTilerStyleUrl(apiKey, theme);
+
+    const map = new MapLibreMap({
+      container: mapContainerRef.current,
+      style: styleUrl,
+      center: [123.905, 10.318],
+      zoom: 12.5,
+      attributionControl: true,
+    });
+    map.addControl(new NavigationControl({ showCompass: false }), 'top-left');
+    mapInstanceRef.current = map;
+
+    map.on('error', (e) => {
+      if (cancelled) return;
+      const status = e?.error?.status;
+      if (status === 401 || status === 403) {
+        setMapError('MapTiler API key was rejected. Check your key at cloud.maptiler.com.');
+      }
+    });
+
+    const popup = new Popup({ offset: 16, closeButton: true });
+    popupRef.current = popup;
+
+    const bounds = new LngLatBounds();
+    const newMarkers = {};
+
+    for (const cafe of mapped) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'maplibre-marker';
+      el.textContent = cafe.priceRange || '☕';
+      el.setAttribute('aria-label', cafe.name);
+
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setSelected(cafe.id);
+        const content = document.createElement('div');
+        content.className = 'maplibre-popup-body';
+        const title = document.createElement('strong');
+        title.textContent = cafe.name;
+        const addr = document.createElement('p');
+        addr.textContent = cafe.address;
+        const link = document.createElement('a');
+        link.href = `/cafe/${cafe.slug}`;
+        link.textContent = 'View cafe →';
+        link.onclick = (evt) => {
+          evt.preventDefault();
+          navigate(`/cafe/${cafe.slug}`, { state: { from: fromPath } });
+        };
+        content.append(title, addr, link);
+        popup.setLngLat([cafe.lng, cafe.lat]).setDOMContent(content).addTo(map);
+      });
+
+      const marker = new Marker({ element: el }).setLngLat([cafe.lng, cafe.lat]).addTo(map);
+      newMarkers[cafe.id] = marker;
+      bounds.extend([cafe.lng, cafe.lat]);
+    }
+    markersRef.current = newMarkers;
+
+    if (mapped.length === 1) {
+      map.jumpTo({ center: [mapped[0].lng, mapped[0].lat], zoom: 15 });
+    } else if (mapped.length > 1) {
+      map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+    }
+
+    return () => {
+      cancelled = true;
+      popup.remove();
+      for (const m of Object.values(newMarkers)) m.remove();
+      markersRef.current = {};
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      map.remove();
+      mapInstanceRef.current = null;
+    };
+    // Re-create map cleanly when API key, theme, compact, or mapped cafe IDs change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [apiKey, mappedKey, theme, compact]);
+
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    userMarkerRef.current?.remove();
+    userMarkerRef.current = null;
+
+    if (!compact && userPosition && hasCoordinates(userPosition)) {
+      const dot = document.createElement('div');
+      dot.className = 'maplibre-user-dot';
+      dot.setAttribute('aria-label', 'Your location');
+      userMarkerRef.current = new Marker({ element: dot })
+        .setLngLat([userPosition.lng, userPosition.lat])
+        .addTo(map);
+    }
+  }, [userPosition, compact, apiKey, theme]);
 
   const selectCafe = (cafe) => {
     setSelected(cafe.id);
-    markers.current[cafe.id]?.openPopup();
+    const marker = markersRef.current[cafe.id];
+    if (marker) {
+      marker.getElement().click();
+      mapInstanceRef.current?.flyTo({ center: [cafe.lng, cafe.lat], zoom: 15 });
+    }
+  };
+
+  const handleKeySubmit = (e) => {
+    e.preventDefault();
+    if (!keyInput.trim()) return;
+    setMapError('');
+    saveKey(keyInput.trim());
+    setKeyInput('');
   };
 
   return (
     <div className={`map-shell ${compact ? 'compact-map' : ''}`}>
       <div className="map-canvas">
-        <MapContainer
-          center={[10.3157, 123.9]}
-          zoom={13}
-          scrollWheelZoom={false}
-          className="leaflet-map"
-        >
-          <TileLayer
-            key={`${retry}-${useOsmFallback ? 'osm' : theme}`}
-            attribution={attribution}
-            url={tileUrl}
-            eventHandlers={{
-              tileload: () => setTileError(false),
-              tileerror: () => {
-                if (!useOsmFallback) {
-                  setUseOsmFallback(true);
-                } else {
-                  setTileError(true);
-                }
-              },
-            }}
-          />
-          <MapBehavior cafes={mapped} selected={active} />
-          {!compact && userPosition && hasCoordinates(userPosition) && (
-            <Marker
-              position={[userPosition.lat, userPosition.lng]}
-              icon={userIcon}
-              title="You are here"
-            >
-              <Popup>
-                <div className="map-popup">
-                  <strong>Your location</strong>
-                  <p>Used only in this tab for distance sorting.</p>
-                </div>
-              </Popup>
-            </Marker>
-          )}
-          {mapped.map((c) => {
-            const open = getOpenStatus(c.hours, now).isOpen;
-            const highlighted = active === c.id || hovered === c.id;
-            return (
-              <Marker
-                key={c.id}
-                position={[c.lat, c.lng]}
-                icon={createPinIcon(c.priceRange, open, highlighted)}
-                title={c.name}
-                alt={c.name}
-                zIndexOffset={highlighted ? 500 : 0}
-                ref={(ref) => {
-                  if (ref) markers.current[c.id] = ref;
-                  else delete markers.current[c.id];
-                }}
-                eventHandlers={{
-                  click: () => setSelected(c.id),
-                  mouseover: () => setHovered(c.id),
-                  mouseout: () => setHovered((prev) => (prev === c.id ? null : prev)),
-                }}
-              >
-                <Popup>
-                  <div className="map-popup">
-                    {c.photos?.[0]?.src && <img src={c.photos[0].src} alt={c.name} />}
-                    <strong>{c.name}</strong>
-                    <OpenStatus cafe={c} now={now} />
-                    <p>{c.address}</p>
-                    <Link
-                      to={`/cafe/${c.slug}`}
-                      state={{
-                        from: location.pathname === '/' ? location.pathname + location.search : '/',
-                      }}
-                    >
-                      View cafe →
-                    </Link>
-                  </div>
-                </Popup>
-              </Marker>
-            );
-          })}
-        </MapContainer>
-        {tileError && (
-          <div className="map-notice" role="status">
-            Map tiles couldn’t load. Cafe details and directions are still available.
-            <button
-              type="button"
-              className="text-button"
-              onClick={() => {
-                setTileError(false);
-                setUseOsmFallback(false);
-                setRetry((x) => x + 1);
-              }}
-            >
-              Retry map
-            </button>
+        {!apiKey || mapError ? (
+          <div className="map-key-overlay">
+            <KeyRound size={22} aria-hidden="true" />
+            <h3>{mapError ? 'MapTiler API key issue' : 'Connect MapTiler'}</h3>
+            <p>
+              {mapError
+                ? mapError
+                : 'Enter your free MapTiler API key (no credit card required) to display the interactive vector map of Cebu.'}
+            </p>
+            {!isFromEnv && (
+              <form className="map-key-form" onSubmit={handleKeySubmit}>
+                <label className="sr-only" htmlFor="maptiler-key-input">
+                  MapTiler API key
+                </label>
+                <input
+                  id="maptiler-key-input"
+                  type="password"
+                  value={keyInput}
+                  onChange={(e) => setKeyInput(e.target.value)}
+                  placeholder="Paste your MapTiler API key…"
+                />
+                <button type="submit" className="button primary">
+                  Connect map
+                </button>
+                {apiKey && (
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => {
+                      setMapError('');
+                      clearKey();
+                    }}
+                  >
+                    Clear key
+                  </button>
+                )}
+              </form>
+            )}
+            <p className="fine-print">
+              Get a free key at <code>cloud.maptiler.com</code>, or set{' '}
+              <code>VITE_MAPTILER_API_KEY</code> in <code>.env.local</code>.
+            </p>
           </div>
+        ) : (
+          <>
+            <div
+              ref={mapContainerRef}
+              className="google-map-container"
+              aria-label="Interactive MapTiler map of Cebu cafes"
+            />
+            {!isFromEnv && (
+              <div className="map-key-bar">
+                <span>MapTiler connected</span>
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => {
+                    setMapError('');
+                    clearKey();
+                  }}
+                >
+                  Change key
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
+
       {!compact && (
         <div className="map-results">
           <div className="map-results-heading">
-            {mapped.length} places on the map<span>Approximate pins · confirm with directions</span>
+            {mapped.length} places in Cebu
+            <span>Select a cafe to locate or view details</span>
           </div>
           {cafes.map((c) => (
-            <div
-              className={`map-result ${active === c.id ? 'active' : ''}`}
-              key={c.id}
-              onMouseEnter={() => setHovered(c.id)}
-              onMouseLeave={() => setHovered((prev) => (prev === c.id ? null : prev))}
-            >
+            <div className={`map-result ${active === c.id ? 'active' : ''}`} key={c.id}>
               <button
                 type="button"
                 onClick={() => selectCafe(c)}
-                disabled={!hasCoordinates(c)}
+                disabled={!hasCoordinates(c) || !apiKey}
                 aria-pressed={active === c.id}
               >
                 <span>
-                  <MapPin size={14} />
-                  {c.area} {c.priceRange ? `· ${c.priceRange}` : ''}
+                  <MapPin size={13} /> {c.area} {c.priceRange ? `· ${c.priceRange}` : ''}
                 </span>
                 <strong>{c.name}</strong>
                 <OpenStatus cafe={c} now={now} />
-                {!hasCoordinates(c) && <small>Map pin unconfirmed</small>}
               </button>
-              <Link
-                aria-label={`View ${c.name}`}
-                to={`/cafe/${c.slug}`}
-                state={{ from: location.pathname + location.search }}
-              >
-                <ArrowUpRight size={20} />
+              <Link aria-label={`View ${c.name}`} to={`/cafe/${c.slug}`} state={{ from: fromPath }}>
+                <ArrowUpRight size={18} />
               </Link>
             </div>
           ))}

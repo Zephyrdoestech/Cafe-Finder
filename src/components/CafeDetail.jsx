@@ -88,18 +88,20 @@ export default function CafeDetail({
   return (
     <article className="container detail-page">
       <Link className="back-link" to={from}>
-        <ArrowLeft size={16} />
-        Back to discovering
+        <ArrowLeft size={15} />
+        Back to directory
       </Link>
       <div className="detail-title-row">
         <div>
-          <div className="eyebrow">
-            {cafe.area} · CEBU {cafe.isCustom ? '· ADDED BY YOU' : ''}
+          <div className="detail-kicker">
+            <span>{cafe.area}, Cebu</span>
+            {cafe.vibe && <span>· {cafe.vibe}</span>}
+            {cafe.isCustom && <span>· Added by you</span>}
           </div>
           <h1>{cafe.name}</h1>
           <div className="address-row">
             <p className="address">
-              <MapPin size={17} />
+              <MapPin size={16} />
               {cafe.address}
             </p>
             <button
@@ -115,7 +117,7 @@ export default function CafeDetail({
         </div>
         <div className="detail-actions">
           <button type="button" className="button" onClick={share}>
-            <Share2 size={17} />
+            <Share2 size={16} />
             Share
           </button>
           <button
@@ -124,14 +126,16 @@ export default function CafeDetail({
             onClick={() => onToggleFavorite(cafe.id)}
             aria-pressed={favorited}
           >
-            <Heart size={17} fill={favorited ? 'currentColor' : 'none'} />
+            <Heart size={16} fill={favorited ? 'currentColor' : 'none'} />
             {favorited ? 'Saved' : 'Save cafe'}
           </button>
         </div>
       </div>
+
       <div role="status" className={message ? 'notice' : ''}>
         {message}
       </div>
+
       {message.includes('Copy the link') && (
         <label className="share-fallback">
           Cafe link
@@ -142,6 +146,7 @@ export default function CafeDetail({
           />
         </label>
       )}
+
       <div className="detail-layout">
         <div className="detail-main">
           <div className="detail-photo">
@@ -155,7 +160,7 @@ export default function CafeDetail({
           </div>
           {photo && (
             <p className="photo-credit">
-              {photo.isIllustrative ? 'Illustrative vibe photo' : 'Photo'}:{' '}
+              Photo:{' '}
               <a href={photo.sourceUrl} target="_blank" rel="noreferrer">
                 {photo.credit}
               </a>{' '}
@@ -179,14 +184,12 @@ export default function CafeDetail({
           )}
 
           <section className="detail-section">
-            <div className="eyebrow">GET TO KNOW THE PLACE</div>
-            <h2>A little about this cafe.</h2>
+            <h2>Overview</h2>
             <p>{cafe.description}</p>
             {cafe.goodFor?.length > 0 && (
               <div className="good-for-grid" aria-label="Best for">
                 {cafe.goodFor.map((item) => (
                   <span className="good-for-pill" key={item}>
-                    <Check size={13} />
                     {item}
                   </span>
                 ))}
@@ -196,7 +199,6 @@ export default function CafeDetail({
               {cafe.tags.map((tag) => (
                 <Link className="chip" key={tag} to={'/?tag=' + encodeURIComponent(tag)}>
                   {tag.replaceAll('-', ' ')}
-                  <ArrowUpRight size={13} />
                 </Link>
               ))}
             </div>
@@ -204,8 +206,7 @@ export default function CafeDetail({
 
           {cafe.menuHighlights?.length > 0 && (
             <section className="detail-section">
-              <div className="eyebrow">TYPICAL MENU & RATES</div>
-              <h2>What to order.</h2>
+              <h2>Menu & typical prices</h2>
               <div className="menu-list">
                 {cafe.menuHighlights.map((item) => (
                   <div className="menu-item" key={item.name}>
@@ -218,13 +219,13 @@ export default function CafeDetail({
                 ))}
               </div>
               <p className="fine-print">
-                {cafe.priceNote || 'Typical Cebu branch pricing; menu items may vary by visit.'}
+                {cafe.priceNote || 'Typical Cebu branch pricing; items may vary.'}
               </p>
             </section>
           )}
 
           <section className="detail-section">
-            <h2>Before you settle in.</h2>
+            <h2>Amenities</h2>
             <div className="amenity-grid">
               {[
                 [Wifi, 'Wi-Fi', titleCase(cafe.wifiQuality)],
@@ -241,7 +242,7 @@ export default function CafeDetail({
                 ],
               ].map(([Icon, label, value]) => (
                 <div className="amenity" key={label}>
-                  <Icon size={20} />
+                  <Icon size={18} />
                   <div>
                     <span>{label}</span>
                     <strong>{value}</strong>
@@ -249,54 +250,48 @@ export default function CafeDetail({
                 </div>
               ))}
             </div>
-            <p className="fine-print">
-              Amenities reflect published branch info and typical local visitor experience.
-            </p>
           </section>
 
           <section className="detail-section">
-            <h2>Find your way here.</h2>
-            <p>{cafe.address}</p>
+            <h2>Location</h2>
+            <p style={{ marginBottom: '12px' }}>{cafe.address}</p>
             {hasCoordinates(cafe) ? (
-              <Suspense fallback={<div className="map-loading">Loading map…</div>}>
+              <Suspense fallback={<div className="map-canvas" />}>
                 <MapView cafes={mapCafes} now={now} compact theme={theme} />
               </Suspense>
             ) : (
               <p className="notice">
-                The exact map pin is unconfirmed. Use directions to look up the verified address.
+                Exact coordinates are unconfirmed. Use Google Maps or Apple Maps below.
               </p>
             )}
-            <p className="fine-print">
-              Map pins are approximate. Directions use the cafe’s name and address.
-            </p>
             <div className="detail-actions" style={{ marginTop: '12px' }}>
               <a className="button primary" href={google} target="_blank" rel="noreferrer">
-                <Navigation size={17} />
+                <Navigation size={15} />
                 Google Maps directions
               </a>
               <a className="button" href={apple} target="_blank" rel="noreferrer">
-                Apple Maps <ExternalLink size={15} />
+                Apple Maps <ExternalLink size={14} />
               </a>
             </div>
           </section>
         </div>
 
         <aside className="detail-sidebar">
-          <section className="info-panel" aria-labelledby="passport-heading">
-            <h2 id="passport-heading">Your Cafe Passport</h2>
+          <section className="info-panel" aria-labelledby="visited-heading">
+            <h2 id="visited-heading">Visited & notes</h2>
             <button
               type="button"
               className={`button full-width ${entry.visited ? 'selected' : ''}`}
               aria-pressed={entry.visited}
               onClick={() => onToggleVisited(cafe.id)}
             >
-              <Check size={16} />
+              <Check size={15} />
               {entry.visited
                 ? `Visited${entry.visitedAt ? ` · ${entry.visitedAt}` : ''}`
                 : 'Mark as visited'}
             </button>
             <div>
-              <span className="fine-print">Personal rating</span>
+              <span className="fine-print">Your rating</span>
               <div className="star-row" role="group" aria-label="Personal rating">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -308,7 +303,7 @@ export default function CafeDetail({
                     onClick={() => onSetRating(cafe.id, star)}
                   >
                     <Star
-                      size={16}
+                      size={15}
                       fill={entry.rating && entry.rating >= star ? 'currentColor' : 'none'}
                     />
                   </button>
@@ -324,16 +319,16 @@ export default function CafeDetail({
                 placeholder="Favorite seat, Wi-Fi corner, go-to order…"
               />
             </label>
-            <span className="fine-print">Saved privately in this browser.</span>
+            <span className="fine-print">Saved in this browser only.</span>
           </section>
 
           <section className="info-panel">
             <OpenStatus cafe={cafe} now={now} />
             <h2>
-              <Clock3 size={20} />
+              <Clock3 size={18} />
               Opening hours
             </h2>
-            <p className="fine-print">Philippine time · Asia/Manila</p>
+            <p className="fine-print">Asia/Manila time</p>
             <dl className="hours-list">
               {[1, 2, 3, 4, 5, 6, 0].map((day) => (
                 <div key={day} className={day === today ? 'today' : ''}>
@@ -345,21 +340,17 @@ export default function CafeDetail({
                 </div>
               ))}
             </dl>
-            <p className="fine-print">
-              Hours may differ on holidays or special events. Confirm before a special trip.
-            </p>
           </section>
 
           <section className="info-panel">
-            <h2>Plan your visit</h2>
+            <h2>Contact & links</h2>
             <p>
-              <strong>{cafe.priceRange || 'Price unconfirmed'}</strong>
+              Price tier: <strong>{cafe.priceRange || 'Unconfirmed'}</strong>
             </p>
-            {cafe.priceNote && <p className="fine-print">{cafe.priceNote}</p>}
             {cafe.contact.phone && (
               <a className="button full-width" href={`tel:${cafe.contact.phone}`}>
-                <Phone size={16} />
-                Call the cafe
+                <Phone size={15} />
+                Call {cafe.contact.phone}
               </a>
             )}
             <a
@@ -368,20 +359,12 @@ export default function CafeDetail({
               target="_blank"
               rel="noreferrer"
             >
-              Official website <ArrowUpRight size={16} />
+              Official website <ArrowUpRight size={15} />
             </a>
           </section>
 
           <section className="source-panel">
-            <div className="eyebrow">DATA TRANSPARENCY</div>
-            <h3>Sources & confidence</h3>
-            {cafe.dataConfidence && (
-              <div className="confidence-row">
-                <span className="confidence-badge">Hours: {cafe.dataConfidence.hours}</span>
-                <span className="confidence-badge">Amenities: {cafe.dataConfidence.amenities}</span>
-                <span className="confidence-badge">Prices: {cafe.dataConfidence.prices}</span>
-              </div>
-            )}
+            <h2>Sources</h2>
             <p className="fine-print">
               Reviewed{' '}
               {new Date(cafe.checkedAt + 'T00:00:00+08:00').toLocaleDateString('en-PH', {
@@ -398,7 +381,7 @@ export default function CafeDetail({
                   <li key={s.url}>
                     <a href={s.url} target="_blank" rel="noreferrer">
                       {s.label}
-                      <ArrowUpRight size={13} />
+                      <ArrowUpRight size={12} />
                     </a>
                     <small>{s.fields.join(', ')}</small>
                   </li>
@@ -426,17 +409,13 @@ export default function CafeDetail({
                 Remove custom cafe
               </button>
             )}
-            <Link to="/about" className="text-button">
-              How we curate this guide →
-            </Link>
           </section>
         </aside>
       </div>
 
       {similarCafes.length > 0 && (
         <section className="similar-section" aria-labelledby="similar-heading">
-          <div className="eyebrow">KEEP EXPLORING</div>
-          <h2 id="similar-heading">Similar & nearby spots in Cebu</h2>
+          <h2 id="similar-heading">Nearby & similar cafes</h2>
           <div className="cafe-grid">
             {similarCafes.map((item) => (
               <CafeCard

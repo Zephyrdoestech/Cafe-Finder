@@ -1,7 +1,6 @@
 import { createContext, useContext } from 'react';
 
 export const AppActionsContext = createContext({
-  openMoodFinder: () => {},
   openSuggestModal: () => {},
 });
 

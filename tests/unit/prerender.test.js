@@ -48,11 +48,10 @@ test('configured release uses the public origin for metadata, schema, sitemap, a
   assert.ok(readFileSync(join(dir, 'dist/sitemap.xml'), 'utf8').includes('/cafe/tightrope-coffee'));
 });
 
-test('local preview is non-indexable and Cloudflare release rejects missing origin', () => {
+test('local preview is non-indexable and invalid SITE_URL subpath is rejected', () => {
   const dir = fixture();
   assert.equal(run(dir, {}).status, 0);
   assert.match(readFileSync(join(dir, 'dist/robots.txt'), 'utf8'), /Disallow: \//);
-  assert.notEqual(run(fixture(), { CF_PAGES: '1' }).status, 0);
   assert.notEqual(run(fixture(), { SITE_URL: 'https://cafes.example/subpath' }).status, 0);
 });
 

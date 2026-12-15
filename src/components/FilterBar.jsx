@@ -1,16 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Search,
-  SlidersHorizontal,
-  X,
-  LocateFixed,
-  Clock3,
-  Plug,
-  PawPrint,
-  Wifi,
-  VolumeX,
-  Moon,
-} from 'lucide-react';
+import { Search, SlidersHorizontal, X, LocateFixed } from 'lucide-react';
 
 const labelTag = (tag) => tag.replaceAll('-', ' ');
 
@@ -103,14 +92,14 @@ export default function FilterBar({
     <div className="filter-panel">
       <div className="search-row">
         <div className="search-field">
-          <Search size={19} aria-hidden="true" />
+          <Search size={17} aria-hidden="true" />
           <label className="sr-only" htmlFor="cafe-search">
             Search cafes
           </label>
           <input
             id="cafe-search"
             type="search"
-            placeholder="Search by cafe, neighborhood, drink, or vibe…"
+            placeholder="Search by name, area, drink, or vibe…"
             value={inputValue}
             onChange={(e) => handleSearchChange(e.target.value)}
           />
@@ -122,7 +111,7 @@ export default function FilterBar({
           aria-controls="advanced-filters"
           onClick={() => setExpanded(!expanded)}
         >
-          <SlidersHorizontal size={17} />
+          <SlidersHorizontal size={15} />
           Filters{count > 0 && <span className="count">{count}</span>}
         </button>
         <button
@@ -131,67 +120,11 @@ export default function FilterBar({
           onClick={onLocate}
           disabled={locating}
         >
-          <LocateFixed size={17} />
+          <LocateFixed size={15} />
           {locating ? 'Locating…' : 'Near me'}
         </button>
       </div>
-      <div className="quick-filters">
-        <span className="small-label">QUICK FILTERS</span>
-        <button
-          type="button"
-          className={`chip ${f.open ? 'selected' : ''}`}
-          aria-pressed={f.open}
-          onClick={() => update({ open: !f.open })}
-        >
-          <Clock3 size={14} />
-          Open now
-        </button>
-        <button
-          type="button"
-          className={`chip ${f.wifi === 'fast' ? 'selected' : ''}`}
-          aria-pressed={f.wifi === 'fast'}
-          onClick={() => update({ wifi: f.wifi === 'fast' ? '' : 'fast' })}
-        >
-          <Wifi size={14} />
-          Fast Wi-Fi
-        </button>
-        <button
-          type="button"
-          className={`chip ${f.outlets ? 'selected' : ''}`}
-          aria-pressed={f.outlets}
-          onClick={() => update({ outlets: !f.outlets })}
-        >
-          <Plug size={14} />
-          Power outlets
-        </button>
-        <button
-          type="button"
-          className={`chip ${f.pets ? 'selected' : ''}`}
-          aria-pressed={f.pets}
-          onClick={() => update({ pets: !f.pets })}
-        >
-          <PawPrint size={14} />
-          Pet friendly
-        </button>
-        <button
-          type="button"
-          className={`chip ${f.noise === 'quiet' ? 'selected' : ''}`}
-          aria-pressed={f.noise === 'quiet'}
-          onClick={() => update({ noise: f.noise === 'quiet' ? '' : 'quiet' })}
-        >
-          <VolumeX size={14} />
-          Quiet
-        </button>
-        <button
-          type="button"
-          className={`chip ${f.tags.includes('open-24/7') ? 'selected' : ''}`}
-          aria-pressed={f.tags.includes('open-24/7')}
-          onClick={() => toggleTag('open-24/7')}
-        >
-          <Moon size={14} />
-          24/7
-        </button>
-      </div>
+
       {expanded && (
         <div id="advanced-filters" className="advanced-filters">
           <div className="select-grid">
@@ -216,8 +149,26 @@ export default function FilterBar({
               </label>
             ))}
           </div>
+          <div className="checkbox-row" style={{ marginTop: '12px' }}>
+            <label>
+              <input type="checkbox" checked={f.open} onChange={() => update({ open: !f.open })} />
+              Open now
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={f.outlets}
+                onChange={() => update({ outlets: !f.outlets })}
+              />
+              Power outlets
+            </label>
+            <label>
+              <input type="checkbox" checked={f.pets} onChange={() => update({ pets: !f.pets })} />
+              Pet friendly
+            </label>
+          </div>
           <fieldset>
-            <legend>More ways to explore</legend>
+            <legend>Tags</legend>
             <div className="tag-row">
               {allTags.map((tag) => (
                 <button
@@ -232,12 +183,9 @@ export default function FilterBar({
               ))}
             </div>
           </fieldset>
-          <p className="fine-print">
-            Official hours and addresses are linked on each cafe page; typical prices and amenity
-            notes are clearly badged.
-          </p>
         </div>
       )}
+
       {count > 0 && (
         <div className="active-filters" aria-label="Active filters">
           {active.map((key) => (

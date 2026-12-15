@@ -9,12 +9,12 @@ import {
   writeFilters,
   distanceKm,
   findSimilarCafes,
-  matchMood,
 } from '../../src/utils/discovery.js';
 import { parseFavorites } from '../../src/utils/favorites.js';
 import { parsePassport } from '../../src/utils/passport.js';
 import { createCustomCafe, parseCustomCafes } from '../../src/utils/customCafes.js';
 import { resolveTheme } from '../../src/utils/theme.js';
+import { resolveMapTilerKey, mapTilerStyleUrl } from '../../src/utils/maptiler.js';
 import { shareCafe } from '../../src/utils/share.js';
 import { validateCafes } from '../../scripts/validate-data.mjs';
 
@@ -171,7 +171,7 @@ test('URL roundtrip and invalid enum defaults', () => {
   assert.deepEqual(readFilters(new URLSearchParams('tag=a&tag=a')).tags, ['a']);
 });
 
-test('favorites, passport, custom cafes and theme survive malformed inputs', () => {
+test('favorites, passport, custom cafes, theme and google maps key resolution survive malformed inputs', () => {
   for (const input of ['null', '{}', 'not json', '123']) {
     assert.deepEqual(parseFavorites(input), []);
     assert.deepEqual(parsePassport(input), {});
@@ -204,6 +204,11 @@ test('favorites, passport, custom cafes and theme survive malformed inputs', () 
   assert.equal(resolveTheme('dark', false), 'dark');
   assert.equal(resolveTheme(null, true), 'dark');
   assert.equal(resolveTheme(null, false), 'light');
+
+  assert.equal(resolveMapTilerKey('env-key', 'stored-key'), 'env-key');
+  assert.equal(resolveMapTilerKey('', ' stored-key '), 'stored-key');
+  assert.equal(resolveMapTilerKey('', ''), '');
+  assert.match(mapTilerStyleUrl('my-key', 'dark'), /streets-v2-dark\/style\.json\?key=my-key/);
 });
 
 test('share uses clipboard fallback and gracefully handles cancellation and failures', async () => {
@@ -230,10 +235,11 @@ test('share uses clipboard fallback and gracefully handles cancellation and fail
   assert.match(await shareCafe(data[0], 'url', {}), /Copy the link/);
 });
 
-test('published 16-cafe dataset has complete fields and powers all filters, moods & similar cafes', () => {
+test('published 16-cafe dataset has real non-AI photos and powers all filters & similar cafes', () => {
   const cafes = JSON.parse(readFileSync('src/data/cafes.json', 'utf8'));
   validateCafes(cafes);
   assert.equal(cafes.length, 16);
+  assert.ok(cafes.every((c) => c.photos[0].isIllustrative === false));
 
   for (const price of ['₱', '₱₱', '₱₱₱']) {
     assert.ok(discover(cafes, { ...DEFAULTS, price }).length > 0, `price ${price} must match`);
@@ -247,8 +253,4 @@ test('published 16-cafe dataset has complete fields and powers all filters, mood
   const similar = findSimilarCafes(cafes[0], cafes, 3);
   assert.equal(similar.length, 3);
   assert.ok(!similar.some((c) => c.id === cafes[0].id));
-
-  const moodMatches = matchMood(cafes, 'deep-focus');
-  assert.equal(moodMatches.length, 3);
-  assert.ok(moodMatches[0].reasons.length > 0);
 });

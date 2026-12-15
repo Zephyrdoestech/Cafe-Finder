@@ -3,15 +3,17 @@ import AxeBuilder from '@axe-core/playwright';
 
 const cards = (page) => page.locator('.cafe-card');
 
-test.beforeEach(async ({ page }) => {
-  // Deterministic map failure exercises the real fallback without relying on public tile uptime.
-  await page.route('https://*.basemaps.cartocdn.com/**', (route) => route.abort());
-  await page.route('https://tile.openstreetmap.org/**', (route) => route.abort());
-});
-
-test('search, filter URLs, view changes, detail and back preserve context', async ({ page }) => {
+test('search, 1-click preset tabs, filter URLs, view changes, detail and back preserve context', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(cards(page)).toHaveCount(16);
+
+  await page.getByRole('button', { name: '24/7', exact: true }).click();
+  await expect(cards(page)).toHaveCount(3);
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(cards(page)).toHaveCount(16);
+
   await page.getByRole('searchbox', { name: 'Search cafes' }).fill('Workplace');
   await expect(cards(page)).toHaveCount(2);
   await page.getByRole('button', { name: 'List view', exact: true }).click();
@@ -25,14 +27,13 @@ test('search, filter URLs, view changes, detail and back preserve context', asyn
     .click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Workplace');
   await expect(page.getByRole('heading', { name: 'Opening hours' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to discovering' }).click();
+  await page.getByRole('link', { name: 'Back to directory' }).click();
   await expect(page.getByRole('searchbox')).toHaveValue('Workplace');
   await expect(page.locator('.list-card')).toHaveCount(2);
+
   await page.getByRole('button', { name: 'Map view', exact: true }).click();
   await expect(page.locator('.map-result')).toHaveCount(2);
-  await page.locator('.map-result').first().getByRole('button').click();
-  await expect(page.locator('.leaflet-popup')).toBeVisible();
-  await expect(page.getByText('Map tiles couldn’t load.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Connect MapTiler' })).toBeVisible();
   await page.getByRole('button', { name: 'Grid view', exact: true }).click();
   await page.goBack();
   await expect(page.getByRole('button', { name: 'Map view', exact: true })).toHaveAttribute(
@@ -66,8 +67,8 @@ test('all filter controls return real Cebu matches, reset, and handle empty map 
   await page.getByLabel('Area', { exact: true }).selectOption('Ramos');
   await page.getByLabel('Wi-Fi', { exact: true }).selectOption('fast');
   await expect(cards(page)).toHaveCount(1);
-  await page.getByRole('button', { name: 'Pet friendly', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'No cafes match just yet.' })).toBeVisible();
+  await page.getByLabel('Pet friendly', { exact: true }).check();
+  await expect(page.getByRole('heading', { name: 'No cafes match these filters' })).toBeVisible();
   await page.getByRole('button', { name: 'Map view', exact: true }).click();
   await expect(page.locator('.map-shell')).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
@@ -101,7 +102,7 @@ test('geolocation denied, successful, and nearest refresh states', async ({ page
     .first()
     .getByRole('link', { name: /Workplace/ })
     .click();
-  await page.getByRole('link', { name: 'Back to discovering' }).click();
+  await page.getByRole('link', { name: 'Back to directory' }).click();
   await expect(cards(page).first()).toContainText('km');
   await page.reload();
   await expect(page.getByRole('status')).toContainText('Tap Near me');
@@ -148,7 +149,7 @@ test('share fallback, copy address, source links and valid directions', async ({
     'href',
     /maps\/dir\/\?api=1&destination=/,
   );
-  await expect(page.getByRole('link', { name: 'Call the cafe' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Call +63323266715' })).toHaveAttribute(
     'href',
     'tel:+63323266715',
   );
@@ -187,9 +188,7 @@ test('real WebP photos load cleanly, malformed/blocked storage recovers, and mis
   await expect(page.getByRole('heading', { name: 'That spot isn’t in our guide.' })).toBeVisible();
 });
 
-test('personal cafe passport, mood finder, and suggest custom cafe work end-to-end', async ({
-  page,
-}) => {
+test('visited & notes and suggest custom cafe work end-to-end', async ({ page }) => {
   await page.goto('/cafe/the-good-cup');
   await page.getByRole('button', { name: 'Mark as visited' }).click();
   await page.getByRole('button', { name: 'Rate 5 out of 5 stars' }).click();
@@ -207,12 +206,6 @@ test('personal cafe passport, mood finder, and suggest custom cafe work end-to-e
   await expect(cards(page).first()).toContainText('Good Cup Coffee');
 
   await page.goto('/');
-  await page.locator('#main').getByRole('button', { name: 'Help me pick' }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
-  await page.getByRole('button', { name: /Pet-Friendly Patio/ }).click();
-  await expect(page.locator('.mood-match')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Close mood finder' }).click();
-
   await page
     .getByRole('navigation', { name: 'Main navigation' })
     .getByRole('button', { name: 'Suggest a cafe' })
@@ -221,7 +214,7 @@ test('personal cafe passport, mood finder, and suggest custom cafe work end-to-e
   await page.getByLabel('Area / Neighborhood *').fill('Lahug');
   await page.getByLabel('Address *').fill('Gorordo Ave, Lahug, Cebu City');
   await page.getByRole('button', { name: 'Add to my guide' }).click();
-  await expect(page.getByText('Sparrow Yard Coffee added!')).toBeVisible();
+  await expect(page.getByText('Sparrow Yard Coffee added')).toBeVisible();
   await page.getByRole('link', { name: 'View cafe page' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sparrow Yard Coffee');
   await page.getByRole('button', { name: 'Remove custom cafe' }).click();

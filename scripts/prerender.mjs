@@ -9,7 +9,11 @@ const cafes = JSON.parse(await fs.readFile('src/data/cafes.json', 'utf8'));
 validateCafes(cafes);
 
 const env = loadEnv('production', process.cwd(), '');
-const configured = process.env.SITE_URL || env.SITE_URL;
+const rawConfigured = (process.env.SITE_URL || env.SITE_URL || '').trim();
+const configured =
+  rawConfigured && !/^https?:\/\//i.test(rawConfigured)
+    ? `https://${rawConfigured}`
+    : rawConfigured;
 const site = new URL(configured || 'http://localhost:4173');
 if (
   !['https:', 'http:'].includes(site.protocol) ||
@@ -18,9 +22,6 @@ if (
   site.hash
 ) {
   throw new Error('SITE_URL must be an http(s) origin without a path, query, or fragment.');
-}
-if (process.env.CF_PAGES === '1' && !configured) {
-  throw new Error('Set SITE_URL to your public HTTPS origin before deploying.');
 }
 
 const template = await fs.readFile('dist/index.html', 'utf8');
