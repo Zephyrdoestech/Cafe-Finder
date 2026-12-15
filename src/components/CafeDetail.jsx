@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, useMemo } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import {
   ArrowLeft,
@@ -23,6 +23,7 @@ import {
 import CafeImage from './CafeImage';
 import CafeCard from './CafeCard';
 import OpenStatus from './OpenStatus';
+import { MapSkeleton } from './LoadingSkeleton';
 import useNow from '../hooks/useNow';
 import useTheme from '../hooks/useTheme';
 import { useAppActions } from '../context/appActionsContext';
@@ -59,6 +60,25 @@ export default function CafeDetail({
   const [message, setMessage] = useState('');
   const [addressCopied, setAddressCopied] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
+  const [showMap, setShowMap] = useState(() => typeof IntersectionObserver === 'undefined');
+  const locationRef = useRef(null);
+
+  useEffect(() => {
+    if (showMap || !locationRef.current || typeof IntersectionObserver === 'undefined') {
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '240px' },
+    );
+    observer.observe(locationRef.current);
+    return () => observer.disconnect();
+  }, [showMap]);
 
   const mapCafes = useMemo(() => [cafe], [cafe]);
   const similarCafes = useMemo(() => findSimilarCafes(cafe, allCafes, 3), [cafe, allCafes]);
@@ -155,6 +175,7 @@ export default function CafeDetail({
               photo={photo}
               name={cafe.name}
               area={cafe.area}
+              sizes="(max-width: 1024px) 100vw, 720px"
               eager
             />
           </div>
@@ -252,13 +273,17 @@ export default function CafeDetail({
             </div>
           </section>
 
-          <section className="detail-section">
+          <section className="detail-section" ref={locationRef}>
             <h2>Location</h2>
             <p style={{ marginBottom: '12px' }}>{cafe.address}</p>
             {hasCoordinates(cafe) ? (
-              <Suspense fallback={<div className="map-canvas" />}>
-                <MapView cafes={mapCafes} now={now} compact theme={theme} />
-              </Suspense>
+              showMap ? (
+                <Suspense fallback={<MapSkeleton compact />}>
+                  <MapView cafes={mapCafes} now={now} compact theme={theme} />
+                </Suspense>
+              ) : (
+                <MapSkeleton compact />
+              )
             ) : (
               <p className="notice">
                 Exact coordinates are unconfirmed. Use Google Maps or Apple Maps below.

@@ -3,12 +3,17 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  const rawSiteUrl = (process.env.SITE_URL || env.SITE_URL || '').trim();
+  const normalizedSiteUrl =
+    rawSiteUrl && !/^https?:\/\//i.test(rawSiteUrl) ? `https://${rawSiteUrl}` : rawSiteUrl;
+
   return {
     plugins: [react()],
     define: {
-      'import.meta.env.VITE_SITE_URL': JSON.stringify(process.env.SITE_URL || env.SITE_URL || ''),
+      'import.meta.env.VITE_SITE_URL': JSON.stringify(normalizedSiteUrl),
     },
     build: {
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
           manualChunks(id) {

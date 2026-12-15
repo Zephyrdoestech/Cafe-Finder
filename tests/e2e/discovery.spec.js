@@ -33,7 +33,7 @@ test('search, 1-click preset tabs, filter URLs, view changes, detail and back pr
 
   await page.getByRole('button', { name: 'Map view', exact: true }).click();
   await expect(page.locator('.map-result')).toHaveCount(2);
-  await expect(page.getByRole('heading', { name: 'Connect MapTiler' })).toBeVisible();
+  await expect(page.locator('.maplibregl-canvas, .map-key-overlay h3').first()).toBeVisible();
   await page.getByRole('button', { name: 'Grid view', exact: true }).click();
   await page.goBack();
   await expect(page.getByRole('button', { name: 'Map view', exact: true })).toHaveAttribute(

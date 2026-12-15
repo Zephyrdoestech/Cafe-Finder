@@ -36,19 +36,24 @@ export default function Metadata() {
     set('property', 'og:title', title);
     set('property', 'og:description', meta.description);
 
-    const site = import.meta.env.VITE_SITE_URL;
+    const rawSite = (import.meta.env.VITE_SITE_URL || '').trim();
+    const site = rawSite && !/^https?:\/\//i.test(rawSite) ? `https://${rawSite}` : rawSite;
     set('name', 'robots', meta.noindex || search || !site ? 'noindex,follow' : 'index,follow');
 
     if (site) {
-      const url = new URL(pathname.replace(/\/+$/, '') || '/', site).href;
-      set('property', 'og:url', url);
-      let canonical = document.querySelector('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.rel = 'canonical';
-        document.head.append(canonical);
+      try {
+        const url = new URL(pathname.replace(/\/+$/, '') || '/', site).href;
+        set('property', 'og:url', url);
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          document.head.append(canonical);
+        }
+        canonical.href = url;
+      } catch {
+        /* Ignore invalid SITE_URL values rather than crashing rendering. */
       }
-      canonical.href = url;
     }
 
     document.querySelector('script[data-cafe-schema]')?.remove();

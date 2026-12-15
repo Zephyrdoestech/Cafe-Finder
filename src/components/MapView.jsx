@@ -1,7 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
-import { Map as MapLibreMap, NavigationControl, Popup, Marker, LngLatBounds } from 'maplibre-gl';
+import {
+  Map as MapLibreMap,
+  NavigationControl,
+  Popup,
+  Marker,
+  LngLatBounds,
+  setWorkerUrl,
+} from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+setWorkerUrl(maplibreWorkerUrl);
 import { ArrowUpRight, KeyRound, MapPin } from 'lucide-react';
 import OpenStatus from './OpenStatus';
 import useMapTilerKey from '../hooks/useMapTilerKey';
@@ -22,6 +32,7 @@ export default function MapView({
   const [keyInput, setKeyInput] = useState('');
   const [selected, setSelected] = useState(null);
   const [mapError, setMapError] = useState('');
+  const [mapLoaded, setMapLoaded] = useState(false);
 
   const mapContainerRef = useRef(null);
   const mapInstanceRef = useRef(null);
@@ -50,10 +61,15 @@ export default function MapView({
     map.addControl(new NavigationControl({ showCompass: false }), 'top-left');
     mapInstanceRef.current = map;
 
+    map.on('load', () => {
+      if (!cancelled) setMapLoaded(true);
+    });
+
     map.on('error', (e) => {
       if (cancelled) return;
       const status = e?.error?.status;
       if (status === 401 || status === 403) {
+        setMapLoaded(true);
         setMapError('MapTiler API key was rejected. Check your key at cloud.maptiler.com.');
       }
     });
@@ -103,8 +119,12 @@ export default function MapView({
       map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
     }
 
+    const observer = new ResizeObserver(() => map.resize());
+    observer.observe(mapContainerRef.current);
+
     return () => {
       cancelled = true;
+      observer.disconnect();
       popup.remove();
       for (const m of Object.values(newMarkers)) m.remove();
       markersRef.current = {};
@@ -204,6 +224,11 @@ export default function MapView({
               className="google-map-container"
               aria-label="Interactive MapTiler map of Cebu cafes"
             />
+            {!mapLoaded && (
+              <div className="map-loading-overlay" role="status">
+                Loading Cebu map…
+              </div>
+            )}
             {!isFromEnv && (
               <div className="map-key-bar">
                 <span>MapTiler connected</span>

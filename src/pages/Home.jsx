@@ -12,6 +12,7 @@ import { DEFAULTS, discover } from '../utils/discovery';
 import { getOpenStatus } from '../utils/hours';
 import FilterBar from '../components/FilterBar';
 import CafeCard from '../components/CafeCard';
+import { MapSkeleton } from '../components/LoadingSkeleton';
 
 const MapView = lazy(() => import('../components/MapView'));
 let sessionPosition = null;
@@ -292,7 +293,7 @@ export default function Home() {
             )}
           </div>
         ) : filters.view === 'map' ? (
-          <Suspense fallback={<div className="map-canvas" />}>
+          <Suspense fallback={<MapSkeleton />}>
             <MapView cafes={results} now={now} userPosition={position} theme={theme} />
           </Suspense>
         ) : (

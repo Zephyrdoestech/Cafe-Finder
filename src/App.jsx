@@ -4,6 +4,7 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 import Metadata from './components/Metadata';
+import { DetailSkeleton } from './components/LoadingSkeleton';
 import { AppActionsProvider } from './context/AppActions';
 import useCustomCafes from './hooks/useCustomCafes';
 import Home from './pages/Home';
@@ -34,20 +35,19 @@ function AppContent() {
       <Header />
       <main id="main" tabIndex={-1}>
         <ErrorBoundary key={pathname}>
-          <Suspense
-            fallback={
-              <div className="container empty-state" role="status">
-                Loading…
-              </div>
-            }
-          >
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/cafe/:slug" element={<CafeDetailPage />} />
-              <Route path="/about" element={<About />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route
+              path="/cafe/:slug"
+              element={
+                <Suspense fallback={<DetailSkeleton />}>
+                  <CafeDetailPage />
+                </Suspense>
+              }
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </ErrorBoundary>
       </main>
       <Footer />
@@ -67,8 +67,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <AppContent />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
